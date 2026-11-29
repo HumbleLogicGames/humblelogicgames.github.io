@@ -87,3 +87,8 @@
   apple_id: "6476165996"
   desc: Crack the number code letter by letter to reveal the hidden quote.
   amazon_asin: "B0CTGT91BF"
+- slug: pinefold
+  name: Pinefold
+  short: Pinefold
+  # not in the stores yet: add package com.humblelogicgames.go.paperjigsaw / apple_id when each store goes live (badges appear then)
+  desc: Relaxing jigsaw puzzles of classic fairy tales, acted out by paper puppets.

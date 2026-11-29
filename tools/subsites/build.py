@@ -76,7 +76,9 @@ def more_games(slug, games, pages, I="assets/icons/"):
         if s == slug or s not in games:
             continue
         g = games[s]
-        items.append(f'<li><a href="https://{e(p["host"])}.{DOMAIN}/"><img src="{I}{e(s)}.png" alt="" width="64" height="64" loading="lazy">'
+        # dns: false = subdomain CNAME not added yet -> link the /games/<slug>/ page instead
+        href = f"https://{p['host']}.{DOMAIN}/" if p.get("dns", True) else f"{SITE}/games/{s}/"
+        items.append(f'<li><a href="{e(href)}"><img src="{I}{e(s)}.png" alt="" width="64" height="64" loading="lazy">'
                      f'<span>{e(g["short"])}</span></a></li>')
     return "\n      ".join(items)
 
@@ -92,8 +94,9 @@ def page(slug, games, pages, root=False):
     play = ""
     if p.get("play"):
         purl = p.get("root_play_url", f"https://{p['host']}.{DOMAIN}/") if root else p.get("play_url", "play/")
+        hint = p.get("play_hint", "Free in your browser · get the app for the full game")
         play = f'''<a class="play" href="{e(purl)}" id="play"><span aria-hidden="true">▶</span> Play in browser</a>
-      <p class="hint">Free in your browser · get the app for the full game</p>'''
+      <p class="hint">{e(hint)}</p>'''
     about = "\n      ".join(f"<p>{e(x)}</p>" for x in p["about"])
     steps = "\n        ".join(f"<li><span>{e(x)}</span></li>" for x in p["howto"])
     feats = "\n        ".join(f"<li>{e(x)}</li>" for x in p["features"])
@@ -102,6 +105,7 @@ def page(slug, games, pages, root=False):
     og = {} if root else p   # invite-preview overrides (dominoes) apply only on the subdomain page
     og_size = "".join(f'\n  <meta property="og:image:{k}" content="{v}">' for k, v in og.get("og_image_size", {}).items())
     support = ""
+    site_li = f'<li><a href="https://{e(p["host"])}.{DOMAIN}/">Game website: {e(p["host"])}.{DOMAIN}</a></li>' if p.get("dns", True) else ""
     if root:
         support = f'''<section>
       <h2>Support and policies</h2>
@@ -109,7 +113,7 @@ def page(slug, games, pages, root=False):
         <li><a href="mailto:humblelogicgames@gmail.com">Support: humblelogicgames@gmail.com</a></li>
         <li><a href="{privacy}">Privacy Policy</a></li>
         <li><a href="{SITE}/docs/termsofservice">Terms of Service</a></li>
-        <li><a href="https://{e(p["host"])}.{DOMAIN}/">Game website: {e(p["host"])}.{DOMAIN}</a></li>
+        {site_li}
       </ul>
     </section>'''
     return f'''<!doctype html>
@@ -146,7 +150,7 @@ def page(slug, games, pages, root=False):
       <p class="tagline">{e(p["tagline"])}</p>
       {play}
       <div class="stores" id="stores">
-      {store_buttons(g, A)}
+      {store_buttons(g, A) or (f'<p class="hint">{e(p["soon"])}</p>' if p.get("soon") else "")}
       </div>
     </div>
   </header>

@@ -9,6 +9,9 @@
 #   features = 4–6 bullets
 #   play     = true only for games whose web build is public (Play in browser button)
 #   theme    = deep (hero background), acc (highlight), pat (hero pattern: felt grid dots bubbles stripes web)
+#   play_url / root_play_url = where "Play in browser" goes (default play/ on the subdomain)
+#   dns      = false while the subdomain's CNAME is missing (links go to /games/<slug>/ instead)
+#   play_hint = line under the Play button;  soon = line shown instead of store badges while the app is not out yet
 
 dominoes:
   host: dominoes
@@ -249,3 +252,32 @@ decodit:
     - Great for building English vocabulary
     - Hints when you're stuck
     - Plays offline
+
+pinefold:
+  host: pinefold
+  dns: false   # CNAME pinefold -> d2ohvc6lscz9ic.cloudfront.net not added yet (Squarespace re-verify = Yongwoo); flip to true, build, publish
+  theme: {deep: "#1d4f5c", acc: "#f0705a", pat: dots}
+  genre: Puzzle · Jigsaw · Stories
+  video: ""
+  play: true
+  # web build lives on paperjigsaw's own CloudFront (tools/upload_web.sh in the paperjigsaw repo uploads every build there)
+  play_url: https://du3t9tv9mxzbi.cloudfront.net/
+  root_play_url: https://du3t9tv9mxzbi.cloudfront.net/
+  play_hint: Free in your browser
+  soon: Coming soon to the App Store and Google Play
+  tagline: Classic tales, told with paper puppets.
+  about:
+    - Relaxing jigsaw puzzles meet beloved fairy tales. Finish each picture and a little paper puppet troupe acts out that part of the story.
+    - In the snowy village of Pinefold, every snowflake is a scrap of a torn storybook. Five villagers gather the pieces, fit them back together and put on a show so each tale can return to the world.
+  howto:
+    - Pick a tale and start its first chapter.
+    - Drag the pieces into place. A soft click tells you one fits.
+    - Finish the picture and the puppets act out the scene.
+    - Keep going chapter by chapter until the tale is told.
+  features:
+    - Hansel and Gretel, Little Red Riding Hood, The Three Little Pigs and many more classic tales
+    - Every chapter is a new handmade felt, card and cut-paper picture
+    - Replay any finished picture with up to 2000 pieces
+    - Keep pieces in a tray or scatter them around the board
+    - Every finished picture is framed in your gallery
+    - "No rush: put it down and pick it up whenever you want"
