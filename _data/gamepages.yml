@@ -257,11 +257,11 @@ pinefold:
   host: pinefold
   theme: {deep: "#1d4f5c", acc: "#f0705a", pat: dots}
   genre: Puzzle · Jigsaw · Stories
-  video: ""
+  video: 7W2KOoIMM6o   # Play promo video (unlisted, marketing 11-29)
   play: true
-  # web build lives on paperjigsaw's own CloudFront (tools/upload_web.sh in the paperjigsaw repo uploads every build there)
-  play_url: https://du3t9tv9mxzbi.cloudfront.net/
-  root_play_url: https://du3t9tv9mxzbi.cloudfront.net/
+  # game at /play/: the shared distribution's /play/* behavior serves paperjigsaw's web build
+  # (s3 paperstage-packs/web/, uploaded by paperjigsaw tools/upload_web.sh — same files as du3t9tv9mxzbi.cloudfront.net)
+  root_play_url: https://pinefold.humblelogicgames.com/play/
   play_hint: Free in your browser
   soon: Coming soon to the App Store and Google Play
   tagline: Classic tales, told with paper puppets.
