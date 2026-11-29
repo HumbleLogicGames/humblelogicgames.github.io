@@ -255,7 +255,6 @@ decodit:
 
 pinefold:
   host: pinefold
-  dns: false   # CNAME pinefold -> d2ohvc6lscz9ic.cloudfront.net not added yet (Squarespace re-verify = Yongwoo); flip to true, build, publish
   theme: {deep: "#1d4f5c", acc: "#f0705a", pat: dots}
   genre: Puzzle · Jigsaw · Stories
   video: ""
