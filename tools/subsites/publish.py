@@ -55,11 +55,17 @@ def run(cmd, capture=False):
     return r.stdout if capture else ""
 
 
+# Paths in the bucket that other sessions own: never uploaded or deleted by --delete here.
+#   og/  share-preview images (spider: og/toss_spider.png, fixed in the Toss bundle, d497) - 11-29 a publish deleted it
+KEEP = ["og/*"]
+
+
 def upload(src, dest):
-    # pages: always revalidate; assets: cache one day
-    run(["aws", "s3", "sync", str(src), dest, "--delete", "--exclude", "*", "--include", "*.html",
+    # pages: always revalidate; assets: cache one day. KEEP goes last so it wins over the includes.
+    keep = [a for k in KEEP for a in ("--exclude", k)]
+    run(["aws", "s3", "sync", str(src), dest, "--delete", "--exclude", "*", "--include", "*.html", *keep,
          "--cache-control", "no-cache", "--content-type", "text/html; charset=utf-8"])
-    run(["aws", "s3", "sync", str(src), dest, "--delete", "--exclude", "*.html",
+    run(["aws", "s3", "sync", str(src), dest, "--delete", "--exclude", "*.html", *keep,
          "--cache-control", "public, max-age=86400"])
 
 
