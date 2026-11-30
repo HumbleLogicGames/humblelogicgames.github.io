@@ -91,5 +91,6 @@
   name: Pinefold
   short: Pinefold
   package: com.humblelogicgames.go.paperjigsaw
-  # Google Play live 2026-11-29; add apple_id when the App Store goes live (badge appears then)
+  apple_id: "6839054953"
+  # Google Play live 2026-11-29, App Store live 2026-11-30
   desc: Relaxing jigsaw puzzles of classic fairy tales, acted out by paper puppets.
