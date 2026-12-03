@@ -283,7 +283,6 @@ pinefold:
 
 freecell:
   host: freecell
-  dns: false   # remove when the subdomain CNAME is live
   theme: {deep: "#0e4a3a", acc: "#f4b65f", pat: felt}
   genre: Card · Solitaire
   video: ""
