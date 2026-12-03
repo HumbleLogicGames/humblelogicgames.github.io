@@ -280,3 +280,25 @@ pinefold:
     - Keep pieces in a tray or scatter them around the board
     - Every finished picture is framed in your gallery
     - "No rush: put it down and pick it up whenever you want"
+
+freecell:
+  host: freecell
+  dns: false   # remove when the subdomain CNAME is live
+  theme: {deep: "#0e4a3a", acc: "#f4b65f", pat: felt}
+  genre: Card · Solitaire
+  video: ""
+  tagline: Every card face up. The rest is planning.
+  about:
+    - All 52 cards are dealt face up, so every game is about planning, not luck. Park cards in the four free cells, think ahead and clear the board.
+    - Pick a new game matched to your skill, one of 2,000 Winning Deals with a solution you can replay, today's Daily Challenge, or a classic game number.
+  howto:
+    - Build down the columns in alternating colors.
+    - Park cards in the four free cells while you plan.
+    - Build each suit from Ace to King on the foundations.
+  features:
+    - 2,000 Winning Deals, all solvable, with a Solution button
+    - A fresh Daily Challenge every day
+    - Classic game numbers from 1 to 32000
+    - Smart hints and unlimited undo
+    - Custom card faces, backs and backgrounds
+    - Plays offline, no account needed

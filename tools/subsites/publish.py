@@ -40,7 +40,7 @@ EXISTING = {  # host -> (bucket, distribution id)
     "spider": (f"spider-web-{ACCOUNT}", "EQ6YP7SAQAAPS"),
 }
 SHARED_BUCKET = f"hlg-sites-{ACCOUNT}"
-SHARED_HOSTS = ["tilematch", "onet", "bubblepop", "nutsxbolts", "wordsolitaire", "amazeout", "decodit", "pinefold"]
+SHARED_HOSTS = ["tilematch", "onet", "bubblepop", "nutsxbolts", "wordsolitaire", "amazeout", "decodit", "pinefold", "freecell"]
 SHARED_DIST_FILE = HERE / "shared_distribution.txt"  # written by --setup --go: the new distribution id
 FUNCTION = "hlg-sites-router"
 

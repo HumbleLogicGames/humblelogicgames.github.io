@@ -94,3 +94,9 @@
   apple_id: "6839054953"
   # Google Play live 2026-11-29, App Store live 2026-11-30
   desc: Relaxing jigsaw puzzles of classic fairy tales, acted out by paper puppets.
+- slug: freecell
+  name: "FreeCell Solitaire: Classic"
+  short: FreeCell
+  package: com.humblelogicgames.go.freecell
+  # Google Play live 2026-11-30. App Store (id 6838578990) in review, Amazon on hold: add apple_id / amazon_asin when live
+  desc: Classic FreeCell with solvable deals, daily challenges and smart hints.
