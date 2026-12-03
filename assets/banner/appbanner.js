@@ -2,8 +2,8 @@
 // 원본은 paperjigsaw web/appbanner.js(도미노 배너와 같은 방식). 고도 웹(index.html 의 #canvas)에 끼워 씀. 휴대폰(안드로이드·iOS)에서만, 가로 모드에선 숨김.
 // 쓰는 법: <script src="https://humblelogicgames.com/assets/banner/appbanner.js" data-self="pinefold" data-name="Pinefold" data-name-ko="파인폴드"
 //            data-play="<그 게임 Android 패키지>" data-ios="<App Store id>" data-ref="pinefold_web"></script>
-//   data-self 게임의 앱 카드를 맨 앞에(그 스토어 칸이 있을 때만), 아래 GAMES 에서 자기 자신은 뺌. 그 밖에는 HLG 다른 게임을 30초마다 롤링.
-//   아이콘 = 이 스크립트 옆 promo/<키>.jpg(96x96). 새 게임은 GAMES 한 줄 + promo 그림 하나.
+//   data-self 게임의 앱 카드를 맨 앞에(그 스토어 칸이 있을 때만), games.json 에서 자기 자신은 뺌. 그 밖에는 HLG 다른 게임을 30초마다 롤링.
+//   아이콘 = 이 스크립트 옆 promo/<키>.jpg(96x96). 새 게임·이름·스토어 변경은 games.json 한 줄 + promo 그림 하나(README.md).
 // 강제(데스크톱 확인용): ?banner=android | ?banner=ios
 (function () {
   var ME = document.currentScript || {};
@@ -16,27 +16,16 @@
   var APPSTORE = 'https://apps.apple.com/app/id';
   var H = 56, ROLL_MS = 30000;
   var REF = '&referrer=utm_source%3D' + encodeURIComponent(D.ref || (SELF + '_web')) + '%26utm_medium%3Dbanner';
-  // [아이콘 키, 이름, Android 패키지, iOS id, iOS 평점(0 = 표시 안 함)]
-  var GAMES = [
-    ['pinefold', 'Pinefold: Jigsaw Stories', 'com.humblelogicgames.go.paperjigsaw', '6839054953', 0],
-    ['dominoes', 'Dominoes LoFi', 'humblelogic.dominoes.lofi3d', '6831823534', 0],
-    ['wordsolitaire', 'Word Solitaire: Bloom', 'humblelogic.word.solitaire.an', '6760325086', 4.8],
-    ['nutsbolts', 'Nuts and Bolts: Screw Puzzle', 'humblelogic.nuts.bolts.screw.an', '6478472426', 4.7],
-    ['tilematch', 'Tile Match Sweet', 'com.humblelogicgames.tilematch', '1520359617', 4.8],
-    ['amazeout', 'Amaze OUT!', 'humblelogic.arrows.out.escape.puzzle.an', '6763499048', 4.9],
-    ['solitaire', 'Solitaire: Humble Classic', 'com.humblelogicgames.solitaire', '1611285518', 5.0],
-    ['spider', 'Spider Solitaire', 'com.humblelogicgames.spider', '1623506030', 4.9],
-    ['sudoku', 'Sudoku: Humble Classic', 'com.humblelogicgames.sudoku', '1378548068', 4.9],
-    ['bubblepop', 'Bubble Pop Burst', 'com.humblelogicgames.go.bubblepop', '6447500106', 4.7],
-    ['decodit', 'DECODiT: Decrypt Crossword', '', '6476165996', 5.0],
-    ['mahjong', 'Mahjong Solitaire Classic', 'com.humblelogicgames.mahjong', '', 0],
-    ['onet', 'Onet Connect', 'com.humblelogicgames.onet', '', 0],
-    ['freecell', 'FreeCell Solitaire: Classic', 'com.humblelogicgames.go.freecell', '', 0]
-  ];
-  // 게임 이름 현지화(스토어 등록 제목 — 도미노 배너에서 복사, 2026-11-12 수집). a = Google Play, i = App Store
-  var TITLES = {"dominoes":{"a":{"en":"Dominoes LoFi: Domino Online","pt":"Dominó LoFi: Clássico Online","es":"Dominó LoFi: Clásico y Online","de":"Domino LoFi: Brettspiel","fr":"Dominos LoFi : Jeu Classique","it":"Domino LoFi: Gioco Classico","ru":"Домино LoFi: Классика","id":"Domino LoFi: Domino Online","tr":"Domino LoFi: Domino Online","ja":"ドミノ LoFi: ボードゲーム","zh":"多米诺骨牌 LoFi: 经典桌游","ko":"도미노 LoFi: 클래식 보드게임"},"i":{}},"wordsolitaire":{"a":{"en":"Word Solitaire : Bloom","pt":"Paciência de Palavras: Bloom","es":"Solitario de Palabras: Bloom","de":"Wortspiel Solitär: Bloom","fr":"Solitaire de Mots: Bloom","ru":"Пасьянс Ассоциации: Bloom","ja":"単語連想カードゲーム: Bloom","zh":"单词接龙纸牌: Bloom","ko":"연관단어 솔리테어 : Bloom"},"i":{"en":"Word Solitaire : Bloom","pt":"Paciência de Palavras: Bloom","es":"Solitario de Palabras: Bloom","de":"Wortspiel Solitär: Bloom","fr":"Solitaire de Mots: Bloom","it":"Word Solitaire : Bloom","ru":"Пасьянс Ассоциации: Bloom","id":"Word Solitaire : Bloom","tr":"Word Solitaire : Bloom","ja":"単語連想カードゲーム: Bloom","ko":"단어 연상 카드게임: Bloom"}},"nutsbolts":{"a":{"en":"Nuts and Bolts : Screw Puzzle","de":"Mutter Bolzen Schraubenpuzzle","fr":"Noix Boulon bois Puzzle à vis","ja":"ナットとボルト：ねじパズル","ko":"볼트 퍼즐: Nuts and Bolts Puzzle"},"i":{"en":"Nuts and Bolts Puzzle: Screw","pt":"Nuts and Bolts Puzzle: Screw","es":"Nuts and Bolts Puzzle: Screw","de":"Nuts and Bolts Puzzle: Screw","fr":"Nuts and Bolts Puzzle: Screw","it":"Nuts and Bolts Puzzle: Screw","ru":"Nuts and Bolts Puzzle: Screw","id":"Nuts and Bolts Puzzle: Screw","tr":"Nuts and Bolts Puzzle: Screw","ja":"ナットとボルト：ねじパズル","ko":"너트 & 볼트 퍼즐 : Nuts and Bolts"}},"tilematch":{"a":{"en":"Tile Match Sweet -Triple Match","pt":"Tile Match Sweet -Triple Match","es":"Tile Match Sweet -Triple Match","de":"Tile Match Sweet -Triple Match","fr":"Tile Match Sweet -Triple Match","it":"Tile Match Sweet -Triple Match","ru":"Плитка Match Sweet","id":"Tile Match Sweet -Triple Match","ja":"TileMatch Sweet: マジャンゲームのマスター","ko":"타일매치 스윗 - 클래식 짝맞추기 매치 퍼즐"},"i":{"en":"Tile Match Sweet: Triple Match","pt":"Tile Match Sweet: Triple Match","es":"Tile Match Sweet: Triple Match","de":"Tile Match Sweet: Triple Match","fr":"Tile Match Sweet: Triple Match","it":"Tile Match Sweet: Triple Match","ru":"Tile Match Sweet: Triple Match","id":"Tile Match Sweet: Triple Match","tr":"Tile Match Sweet: Triple Match","ja":"Tile Match Sweet: Triple Match","ko":"Tile Match Sweet: Triple Match"}},"amazeout":{"a":{"en":"Amaze OUT!","pt":"Amaze OUT!","es":"Amaze OUT!","de":"Amaze OUT!","fr":"Amaze OUT!","it":"Amaze OUT!","ru":"Amaze OUT!","id":"Amaze OUT!","tr":"Amaze OUT!","ja":"Amaze OUT!","zh":"Amaze OUT!","ko":"Amaze OUT!"},"i":{"en":"Amaze OUT!","pt":"Amaze OUT! - Puzzle Setas","es":"Amaze OUT! - Puzzle Flechas","de":"Amaze OUT! - Pfeil-Rätsel","fr":"Amaze OUT! - Puzzle Flèches","it":"Amaze OUT! - Puzzle Frecce","ru":"Amaze OUT! - Стрелки-пазл","id":"Amaze OUT!","tr":"Amaze OUT!","ja":"Amaze OUT!: 矢印パズル","ko":"Amaze OUT!: 화살표 퍼즐"}},"solitaire":{"a":{"en":"Solitaire : Classic Card Games","pt":"Paciência -Solitário Português","es":"Solitario - Español","de":"Solitär - Humble Klassisch","fr":"Solitaire - Français","it":"Solitario Italiano","ru":"Пасьянс - Русский","id":"Pertapa - Solitaire Indonesia","tr":"Solitaire - Türkçe","ja":"ソリティア日本","zh":"纸牌接龙","ko":"솔리테어"},"i":{"en":"Solitaire : Humble Classic","pt":"Paciência : Humble Classic","es":"Solitario : Humble Classic","de":"Solitär - Humble Klassisch","fr":"Solitaire : Humble Classique","it":"Solitario : Humble Classic","ru":"Пасьянс : Humble Classic","id":"Solitaire : Humble Classic","tr":"Solitaire : Humble Classic","ja":"ソリティア : Humble Classic","ko":"솔리테어 : Humble 클래식"}},"spider":{"a":{"en":"Spider Solitaire","pt":"Paciência Spider","es":"Solitario Spider","de":"Spider Solitär","fr":"Spider Solitaire","it":"Solitario Spider","ru":"Пасьянс Паук","ja":"スパイダーソリティア","zh":"蜘蛛纸牌","ko":"스파이더 솔리테어"},"i":{"en":"Spider Solitaire : HumbleLogic","pt":"Spider Solitaire : HumbleLogic","es":"Spider Solitaire : HumbleLogic","de":"Spider Solitaire : HumbleLogic","fr":"Spider Solitaire : HumbleLogic","it":"Spider Solitaire : HumbleLogic","ru":"Пасьянс Паук: HumbleLogic","id":"Spider Solitaire : HumbleLogic","tr":"Spider Solitaire : HumbleLogic","ja":"スパイダー : HumbleLogic","ko":"스파이더 솔리테어 : HumbleLogic"}},"sudoku":{"a":{"en":"Sudoku - Classic Sudoku Puzzle","pt":"Sudoku : Humble Clássico","es":"Sudoku : Humble Clásico","de":"Sudoku : Humble Klassiker","fr":"Sudoku : Humble Classique","ja":"ナンプレ : Humble Classic","ko":"스도쿠 : Humble Classic"},"i":{"en":"Sudoku : Humble Classic","pt":"Sudoku : Humble Clássicos","es":"Sudoku : Humble Clásicos","de":"Sudoku : Humble Klassische","fr":"Sudoku : Humble Classiques","it":"Sudoku : Humble Classic","ru":"Sudoku : Humble Classic","id":"Sudoku : Humble Classic","tr":"Sudoku : Humble Classic","ja":"ナンプレ : Humble Classic","ko":"스도쿠 : Humble 클래식"}},"bubblepop":{"a":{"en":"Bubble Pop Burst: Bubble Shoot","es":"Tirador de Burbujas : Burst","de":"Bubble Pop Burst: Bubble Shoot","fr":"Bubble Pop Burst :Tir à bulles","it":"Bubble Pop Burst: Sparabolle","ja":"Bubble Pop Burst: Bubble Shoot","ko":"Bubble Pop Burst : 클래식 버블 슈터"},"i":{"en":"Bubble Pop Burst: Bubble Shoot","pt":"Bubble Pop Burst: Bubble Shoot","es":"Tirador de Burbujas : Burst","de":"Bubble Pop Burst: Bubble Shoot","fr":"Bubble Pop Burst :Tir à bulles","it":"Bubble Pop Burst: Bubble Shoot","ru":"Bubble Pop Burst: Bubble Shoot","id":"Bubble Pop Burst: Bubble Shoot","tr":"Bubble Pop Burst: Bubble Shoot","ja":"バブルポップバースト：クラシックバブルシューター","ko":"버블팝 버스트 : 클래식 버블 슈터"}},"decodit":{"a":{},"i":{"en":"DECODiT - Decrypt Crossword","pt":"DECODiT - Decrypt Crossword","es":"DECODiT - Decrypt Crossword","de":"DECODiT - Decrypt Crossword","fr":"DECODiT - Decrypt Crossword","it":"DECODiT - Decrypt Crossword","ru":"DECODiT - Decrypt Crossword","id":"DECODiT - Decrypt Crossword","tr":"DECODiT - Decrypt Crossword","ja":"DECODiT - Decrypt Crossword","ko":"DECODiT - Decrypt Crossword"}},"mahjong":{"a":{"en":"Mahjong Solitaire Classic","es":"Mahjong Solitaire Classic","de":"Mahjong Solitaire Classic","fr":"Mahjong Solitaire Classique","ru":"Пасьянс Маджонг Классический","ja":"麻雀クラシック：上海マッチング","ko":"마작 클래식 : 상하이 짝맞추기"},"i":{}},"onet":{"a":{"en":"Onet Connect - Pair Matching","pt":"Onet Connect - Pair Matching","de":"Onet Connect : Paare Matching","fr":"Onet Connect - Paire Matching","ru":"Плитка Connect - Pair Matching","ja":"タイルコネクト：ブロークペアパズル","ko":"타일 커넥트 : 짝맞추기 게임(Tile Connect)"},"i":{}}};
   var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
-  function nm(k, store, def) { var d = TITLES[k] && TITLES[k][store] || {}; return d[lang] || d.en || def; }
+  // 게임 목록(이름·아이콘·스토어 주소) = 공용 games.json 한 곳(12-03 용우 d852). 못 불러오면 자기 게임 카드만 나온다
+  function loadGames(cb) {
+    fetch(BASE + 'games.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      cb(d.games.filter(function (g) {
+        return g && /^[a-z0-9]+$/.test(g.key) && typeof g.name === 'string' && /^[\w.]*$/.test(g.play || '') && /^\d*$/.test(g.ios || '');
+      }));
+    }).catch(function () {});
+  }
+  function nm(g, store) { var d = g.titles && g.titles[store] || {}; return d[lang] || d.en || g.name; }
 
   var q = new URLSearchParams(location.search);
   var ua = navigator.userAgent;
@@ -63,14 +52,17 @@
   var cards = [];
   if (phone) {
   var pfName = (lang === 'ko' && D.nameKo) || D.name || SELF;
-  if (os === 'android' && PF_PLAY) cards.push([BASE + 'promo/' + SELF + '.jpg', pfName, t[0] + ' · Google Play', t[1], playLink(PF_PLAY), SELF]);
-  if (os === 'ios' && PF_IOS) cards.push([BASE + 'promo/' + SELF + '.jpg', pfName, t[0] + ' · App Store', t[1], APPSTORE + PF_IOS, SELF]);
-  var list = GAMES.filter(function (g) { return g[0] !== SELF; });
-  for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = list[i]; list[i] = list[j]; list[j] = tmp; }
-  list.forEach(function (g) {
-    if (os === 'ios' && g[3]) cards.push([BASE + 'promo/' + g[0] + '.jpg', nm(g[0], 'i', g[1]), (g[4] ? '★ ' + g[4].toFixed(1) : t[2]) + ' · App Store', t[1], APPSTORE + g[3], g[0]]);
-    else if (os === 'android' && g[2]) cards.push([BASE + 'promo/' + g[0] + '.jpg', nm(g[0], 'a', g[1]), t[2] + ' · Google Play', t[1], playLink(g[2]), g[0]]);
-  });
+  if (os === 'android' && PF_PLAY) cards.push([BASE + 'promo/' + SELF + '.jpg', pfName, t[0] + ' · Google Play', t[1], playLink(PF_PLAY), SELF, true]);
+  if (os === 'ios' && PF_IOS) cards.push([BASE + 'promo/' + SELF + '.jpg', pfName, t[0] + ' · App Store', t[1], APPSTORE + PF_IOS, SELF, true]);
+  }
+  function addGames(games) {
+    var list = games.filter(function (g) { return g.key !== SELF; });
+    for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = list[i]; list[i] = list[j]; list[j] = tmp; }
+    list.forEach(function (g) {
+      var ic = BASE + 'promo/' + g.key + '.jpg';
+      if (os === 'ios' && g.ios) cards.push([ic, nm(g, 'i'), (g.rating ? '★ ' + (+g.rating).toFixed(1) : t[2]) + ' · App Store', t[1], APPSTORE + g.ios, g.key]);
+      else if (os === 'android' && g.play) cards.push([ic, nm(g, 'a'), t[2] + ' · Google Play', t[1], playLink(g.play), g.key]);
+    });
   }
 
   function ev(name, game) { try { if (window.gtag) gtag('event', name, { plat: os, game: game }); } catch (e) {} }
@@ -91,7 +83,16 @@
     }
   }
 
-  if (cards.length) {
+  // 자기 카드가 없으면(예: 그 스토어에 아직 없음) 아이콘이 있는 첫 카드로 띠를 연다
+  function dropBad() {
+    if (bar || !cards.length) return;
+    var im = new Image();
+    im.onload = function () { mount(); fit(); };
+    im.onerror = function () { cards.shift(); dropBad(); };
+    im.src = cards[0][0];
+  }
+  function mount() {
+  if (bar || !cards.length) return;
   var st = document.createElement('style');
   st.textContent =
     '#hlg-bar{position:fixed;left:0;right:0;top:0;height:' + H + 'px;z-index:10000;display:flex;align-items:center;gap:10px;' +
@@ -107,29 +108,37 @@
   bar.innerHTML = '<div class="c"><img alt=""><div class="tx"><b></b><span></span></div><a></a></div>';
   var c = bar.querySelector('.c'), img = bar.querySelector('img'), a = bar.querySelector('a');
   var idx = 0;
-  function show(k) {
-    var d = cards[k];
-    img.src = d[0]; bar.querySelector('b').textContent = d[1]; bar.querySelector('span').textContent = d[2];
-    a.textContent = d[3]; a.href = d[4]; a.dataset.game = d[5];
-    if (/^https:/.test(d[4])) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); }
-  }
-  function roll() {
-    c.style.opacity = 0;
-    setTimeout(function () {
-      idx = (idx + 1) % cards.length; show(idx); c.style.opacity = 1;
-      new Image().src = cards[(idx + 1) % cards.length][0]; // 다음 아이콘 미리 받기
-    }, 350);
-  }
-  show(0);
-  if (cards.length > 1) setInterval(function () { if (!document.hidden) roll(); }, ROLL_MS);
+    function show(k) {
+      var d = cards[k];
+      img.style.visibility = ''; img.src = d[0]; bar.querySelector('b').textContent = d[1]; bar.querySelector('span').textContent = d[2];
+      a.textContent = d[3]; a.href = d[4]; a.dataset.game = d[5];
+      if (/^https:/.test(d[4])) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); }
+    }
+    // 다음 카드는 아이콘을 받은 뒤에만 넘긴다. 아이콘이 없으면 그 카드를 빼고 다음 것
+    function roll() {
+      if (cards.length < 2) return;
+      var k = (idx + 1) % cards.length, d = cards[k], im = new Image();
+      function go() {
+        c.style.opacity = 0;
+        setTimeout(function () { idx = k; show(k); c.style.opacity = 1; }, 350);
+      }
+      im.onload = go;
+      im.onerror = function () { if (d[6]) { go(); return; } cards.splice(k, 1); if (k < idx) idx--; roll(); };
+      im.src = d[0];
+    }
+    img.onerror = function () { img.style.visibility = 'hidden'; };
+    show(0);
+    setInterval(function () { if (!document.hidden) roll(); }, ROLL_MS);
   a.addEventListener('click', function () { ev('app_banner_click', a.dataset.game); });
   // 터치가 캔버스로 새지 않게
   ['touchstart', 'touchend', 'mousedown', 'mouseup', 'pointerdown', 'pointerup'].forEach(function (n) { bar.addEventListener(n, function (e) { e.stopPropagation(); }); });
   document.body.appendChild(bar);
   ev('app_banner_show', cards[0][5]);
   }
+  mount();
   fit();
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', function () { setTimeout(fit, 300); });
   setInterval(fit, 500); // iOS 툴바 접힘 등 resize 없이 바뀌는 높이
+  try { if (phone) loadGames(function (g) { addGames(g); dropBad(); }); } catch (e) {} // 맨 끝 — 목록이 실패해도 캔버스 맞추기(fit)는 이미 돌고 있다
 })();
