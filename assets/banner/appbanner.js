@@ -4,7 +4,9 @@
 //            data-play="<그 게임 Android 패키지>" data-ios="<App Store id>" data-ref="pinefold_web"></script>
 //   data-self 게임의 앱 카드를 맨 앞에(그 스토어 칸이 있을 때만), games.json 에서 자기 자신은 뺌. 그 밖에는 HLG 다른 게임을 30초마다 롤링.
 //   아이콘 = 이 스크립트 옆 promo/<키>.jpg(96x96). 새 게임·이름·스토어 변경은 games.json 한 줄 + promo 그림 하나(README.md).
-// 강제(데스크톱 확인용): ?banner=android | ?banner=ios
+// 강제(데스크톱 확인용): ?banner=android | ?banner=ios | ?banner=mac
+// Mac(12-04 용우 d946): Apple 칩 Mac 이면 자기 게임 App Store 카드만(iPad 앱을 Mac 에서 받음 — Intel Mac 은 못 받음). 칩은 WebGL 그래픽 이름(Apple M…)으로 가림.
+//   Safari 처럼 이름을 숨기면 안 띄움. 다른 게임 카드는 Mac 에서 되는지 모르므로 넣지 않음. 가로 화면에서도 보임.
 (function () {
   var ME = document.currentScript || {};
   var D = ME.dataset || {};
@@ -25,12 +27,20 @@
       }));
     }).catch(function () {});
   }
+  function appleChip() {
+    try {
+      var gl = document.createElement('canvas').getContext('webgl');
+      var ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+      return !!ext && /Apple M\d/.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '');
+    } catch (e) { return false; }
+  }
   function nm(g, store) { var d = g.titles && g.titles[store] || {}; return d[lang] || d.en || g.name; }
 
   var q = new URLSearchParams(location.search);
   var ua = navigator.userAgent;
   var os = q.get('banner') || (/Android/i.test(ua) ? 'android'
     : (/iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : 'desktop');
+  if (os === 'desktop' && /Mac/.test(navigator.platform) && !(navigator.maxTouchPoints > 1) && appleChip()) os = 'mac';
   var phone = os === 'android' || os === 'ios'; // 배너는 모바일 웹에서만(11-29 용우 "모바일 웹에서 플레이할 때"). 캔버스 맞추기(fit)는 어디서나 — canvasResizePolicy 0 이라 안 하면 캔버스가 안 커짐
 
   var L = {
@@ -55,6 +65,7 @@
   if (os === 'android' && PF_PLAY) cards.push([BASE + 'promo/' + SELF + '.jpg', pfName, t[0] + ' · Google Play', t[1], playLink(PF_PLAY), SELF, true]);
   if (os === 'ios' && PF_IOS) cards.push([BASE + 'promo/' + SELF + '.jpg', pfName, t[0] + ' · App Store', t[1], APPSTORE + PF_IOS, SELF, true]);
   }
+  if (os === 'mac' && PF_IOS) cards.push([BASE + 'promo/' + SELF + '.jpg', (lang === 'ko' && D.nameKo) || D.name || SELF, t[0] + ' · Mac App Store', t[1], APPSTORE + PF_IOS, SELF, true]);
   function addGames(games) {
     var list = games.filter(function (g) { return g.key !== SELF; });
     for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = list[i]; list[i] = list[j]; list[j] = tmp; }
@@ -71,7 +82,7 @@
   var bar = null;
   // 캔버스를 배너만큼 줄인다(GODOT_CONFIG canvasResizePolicy 0 — 엔진은 canvas.width/height 를 따라감)
   function fit() {
-    var on = !!bar && !(window.innerWidth > window.innerHeight); // 가로 모드에선 숨김(세로로 돌리면 다시)
+    var on = !!bar && (os === 'mac' || !(window.innerWidth > window.innerHeight)); // 휴대폰은 가로 모드에선 숨김(세로로 돌리면 다시), Mac 은 늘 보임
     if (bar) bar.style.display = on ? 'flex' : 'none';
     var h = on ? H : 0;
     var r = window.devicePixelRatio || 1;
