@@ -92,7 +92,8 @@
   short: Pinefold
   package: com.humblelogicgames.go.paperjigsaw
   apple_id: "6839054953"
-  # Google Play live 2026-11-29, App Store live 2026-11-30
+  amazon_asin: "B0HDHTTT71"
+  # Google Play live 2026-11-29, App Store live 2026-11-30, Amazon Appstore listed 2026-12-01
   desc: Relaxing jigsaw puzzles of classic fairy tales, acted out by paper puppets.
 - slug: freecell
   name: "FreeCell Solitaire: Classic"
