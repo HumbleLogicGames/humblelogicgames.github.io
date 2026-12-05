@@ -388,3 +388,4 @@ admanmedia.com, 2411, RESELLER
 spinx.biz, 1373698900, RESELLER
 pubmatic.com, 165329, RESELLER, 5d62403b186f2ace
 opera.com, pub5865193350528, RESELLER, 55a0c5fd61378de3
+vungle.com, 66c53bde311ac80011cbfd2b, DIRECT, c107d686becd2d77
