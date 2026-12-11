@@ -301,3 +301,27 @@ freecell:
     - Smart hints and unlimited undo
     - Custom card faces, backs and backgrounds
     - Plays offline, no account needed
+
+jigsawcanvas:
+  host: jigsawcanvas
+  dns: false   # remove once the jigsawcanvas CNAME is added in Squarespace
+  theme: {deep: "#a6621e", acc: "#f6ead7", pat: grid}   # feature graphic colours: brown, cream (dark text #322e1d)
+  genre: Puzzle · Jigsaw · Art
+  video: ""
+  soon: Coming soon to the App Store and Google Play
+  tagline: Relaxing jigsaw puzzles with beautiful art.
+  about:
+    - Relax with beautiful jigsaw puzzles. Jigsaw Canvas brings you hundreds of hand-painted pictures, from cozy cottages, lovely pets and flower gardens to seaside towns and famous masterpieces, ready to piece together at your own pace.
+    - A fresh Daily Puzzle every day, themed packs, and mystery puzzles whose picture stays hidden until you put it together.
+  howto:
+    - Pick a picture and choose your size, from 48 up to 1000 pieces.
+    - Tap a color chip, or show edge pieces only and build the frame first.
+    - Drag pieces into place. They snap together when they fit.
+    - Peek at the picture in a small window you can move anywhere.
+  features:
+    - Hundreds of hand-painted pictures, with new ones added regularly
+    - A new Daily Puzzle every day
+    - Themed packs, mystery puzzles, famous paintings and world landmarks
+    - 48 to 1000 pieces, with optional piece rotation for an extra challenge
+    - 8 table themes, from paper and oak to linen, felt and night
+    - Saves automatically, in 10 languages

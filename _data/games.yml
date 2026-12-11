@@ -101,3 +101,9 @@
   package: com.humblelogicgames.go.freecell
   # Google Play live 2026-11-30. App Store (id 6838578990) in review, Amazon on hold: add apple_id / amazon_asin when live
   desc: Classic FreeCell with solvable deals, daily challenges and smart hints.
+- slug: jigsawcanvas
+  name: "Jigsaw Canvas: Art Puzzles"
+  short: Jigsaw Canvas
+  # not out yet (jigsaw, 12-11): Google Play com.humblelogicgames.go.jigsaw, App Store id 6844937000
+  # (bundle com.humblelogicgames.ap.jigsaw). Add package / apple_id when each store is live: badges appear, "soon" line hides
+  desc: Relaxing jigsaw puzzles with hundreds of hand-painted pictures and a new one every day.

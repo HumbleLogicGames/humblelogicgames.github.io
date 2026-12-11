@@ -5,7 +5,7 @@
 // Unknown hosts get 404 so nothing outside the list is served.
 var HOSTS = {
   tilematch: 1, onet: 1, bubblepop: 1, nutsxbolts: 1,
-  wordsolitaire: 1, amazeout: 1, decodit: 1, pinefold: 1, freecell: 1
+  wordsolitaire: 1, amazeout: 1, decodit: 1, pinefold: 1, freecell: 1, jigsawcanvas: 1
 };
 
 function handler(event) {
