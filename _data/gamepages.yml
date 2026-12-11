@@ -304,7 +304,6 @@ freecell:
 
 jigsawcanvas:
   host: jigsawcanvas
-  dns: false   # remove once the jigsawcanvas CNAME is added in Squarespace
   theme: {deep: "#a6621e", acc: "#f6ead7", pat: grid}   # feature graphic colours: brown, cream (dark text #322e1d)
   genre: Puzzle · Jigsaw · Art
   video: ""
