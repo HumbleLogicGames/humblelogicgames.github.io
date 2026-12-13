@@ -9,6 +9,9 @@ plugins:
   - jekyll-default-layout
   - jekyll-titles-from-headings
   - jekyll-relative-links
+# .well-known: Tesla Fleet API public key must stay online (removing it breaks the car link)
+include:
+  - .well-known
 exclude:
   - duplicate.py
   - README.md
