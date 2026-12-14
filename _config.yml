@@ -2,7 +2,7 @@ title: Humble Logic Games
 tagline: Minimal, small, offline puzzles
 description: Humble Logic Games is an independent studio making minimal, small, offline puzzle and card games for Android and iOS.
 email: humblelogicgames@gmail.com
-url: https://humblelogicgames.github.io
+url: https://humblelogicgames.com
 markdown: kramdown
 plugins:
   - jekyll-optional-front-matter

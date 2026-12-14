@@ -1,0 +1,14 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ '/' | absolute_url }}</loc></url>
+{%- for p in site.pages %}{% if p.path contains "docs/" %}
+  <url><loc>{{ p.url | remove: '.html' | absolute_url }}</loc></url>
+{%- endif %}{% endfor %}
+{%- for gp in site.data.gamepages %}{% if gp[1].dns != false %}
+  <url><loc>https://{{ gp[1].host }}.humblelogicgames.com/</loc></url>
+{%- endif %}{% endfor %}
+</urlset>
