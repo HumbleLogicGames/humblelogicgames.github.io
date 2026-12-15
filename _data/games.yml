@@ -104,6 +104,7 @@
 - slug: jigsawcanvas
   name: "Jigsaw Canvas: Art Puzzles"
   short: Jigsaw Canvas
-  # not out yet (jigsaw, 12-11): Google Play com.humblelogicgames.go.jigsaw, App Store id 6844937000
-  # (bundle com.humblelogicgames.ap.jigsaw). Add package / apple_id when each store is live: badges appear, "soon" line hides
+  package: com.humblelogicgames.go.jigsaw
+  apple_id: "6844937000"
+  # Google Play + App Store live 2026-12-15 (iOS bundle com.humblelogicgames.ap.jigsaw). Amazon not out yet: add amazon_asin when live
   desc: Relaxing jigsaw puzzles with hundreds of hand-painted pictures and a new one every day.
