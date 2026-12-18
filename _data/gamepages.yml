@@ -104,11 +104,6 @@ spider:
   theme: {deep: "#142f27", acc: "#a9e3c4", pat: web}
   genre: Card · Solitaire
   video: kZ5_te5qaEI
-  play: true
-  # web build at /game/ (tools/subsites/publish_game.sh, 12-18 for the YouTube Playables application)
-  play_url: game/
-  root_play_url: https://spider.humblelogicgames.com/game/
-  play_hint: Free in your browser
   tagline: Eight columns, a full deck and one good plan.
   about:
     - Start with one suit to unwind, or take on four suits when you want a real challenge. Every cleared run feels earned.
@@ -186,11 +181,6 @@ nutsxbolts:
   theme: {deep: "#3b2f27", acc: "#e9a33d", pat: stripes}
   genre: Puzzle · Logic
   video: ""
-  play: true
-  # web build at /game/ (tools/subsites/publish_game.sh, 12-18 for the YouTube Playables application)
-  play_url: game/
-  root_play_url: https://nutsxbolts.humblelogicgames.com/game/
-  play_hint: Free in your browser
   tagline: Twist, pull and drop.
   about:
     - Figure out which screw comes out first and watch the plates fall away. A tidy little brain teaser that rewards careful thinking.
