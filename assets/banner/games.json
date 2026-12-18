@@ -15,6 +15,6 @@
  {"key": "mahjong", "name": "Mahjong Solitaire Classic", "play": "com.humblelogicgames.mahjong", "ios": "", "rating": 0, "titles": {"a": {"en": "Mahjong Solitaire Classic", "es": "Mahjong Solitaire Classic", "de": "Mahjong Solitaire Classic", "fr": "Mahjong Solitaire Classique", "ru": "Пасьянс Маджонг Классический", "ja": "麻雀クラシック：上海マッチング", "ko": "마작 클래식 : 상하이 짝맞추기"}, "i": {}}},
  {"key": "onet", "name": "Onet Connect", "play": "com.humblelogicgames.onet", "ios": "", "rating": 0, "titles": {"a": {"en": "Onet Connect - Pair Matching", "pt": "Onet Connect - Pair Matching", "de": "Onet Connect : Paare Matching", "fr": "Onet Connect - Paire Matching", "ru": "Плитка Connect - Pair Matching", "ja": "タイルコネクト：ブロークペアパズル", "ko": "타일 커넥트 : 짝맞추기 게임(Tile Connect)"}, "i": {}}},
  {"key": "retrodoc", "name": "RetroDoc", "play": "", "ios": "", "rating": 0, "titles": {}},
- {"key": "freecell", "name": "FreeCell Solitaire: Classic", "play": "com.humblelogicgames.go.freecell", "ios": "", "rating": 0, "titles": {}}
+ {"key": "freecell", "name": "FreeCell Solitaire: Classic", "play": "com.humblelogicgames.go.freecell", "ios": "6838578990", "rating": 0, "titles": {}}
 ]
 }

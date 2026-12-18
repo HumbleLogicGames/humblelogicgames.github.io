@@ -99,7 +99,8 @@
   name: "FreeCell Solitaire: Classic"
   short: FreeCell
   package: com.humblelogicgames.go.freecell
-  # Google Play live 2026-11-30. App Store (id 6838578990) in review, Amazon on hold: add apple_id / amazon_asin when live
+  apple_id: "6838578990"
+  # Google Play live 2026-11-30, App Store live 2026-12-19 (iOS bundle com.humblelogicgames.ap.freecell). Amazon stopped 2026-12-09
   desc: Classic FreeCell with solvable deals, daily challenges and smart hints.
 - slug: jigsawcanvas
   name: "Jigsaw Canvas: Art Puzzles"
