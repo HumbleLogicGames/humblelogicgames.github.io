@@ -2,6 +2,7 @@
 // 원본은 paperjigsaw web/appbanner.js(도미노 배너와 같은 방식). 고도 웹(index.html 의 #canvas)에 끼워 씀. 휴대폰(안드로이드·iOS)에서만, 가로 모드에선 숨김.
 // 쓰는 법: <script src="https://humblelogicgames.com/assets/banner/appbanner.js" data-self="pinefold" data-name="Pinefold" data-name-ko="파인폴드"
 //            data-play="<그 게임 Android 패키지>" data-ios="<App Store id>" data-ref="pinefold_web"></script>
+//   data-pos="bottom" 이면 띠를 화면 아래에 둔다(기본 위). RetroDoc 웹: 게임 안 광고 배너 자리가 아래라서(12-18 용우, repairpuzzle 전달).
 //   data-self 게임의 앱 카드를 맨 앞에(그 스토어 칸이 있을 때만), games.json 에서 자기 자신은 뺌. 그 밖에는 HLG 다른 게임을 30초마다 롤링.
 //   아이콘 = 이 스크립트 옆 promo/<키>.jpg(96x96). 새 게임·이름·스토어 변경은 games.json 한 줄 + promo 그림 하나(README.md).
 // 강제(데스크톱 확인용): ?banner=android | ?banner=ios | ?banner=mac
@@ -17,6 +18,7 @@
   var PLAY = 'https://play.google.com/store/apps/details?id=';
   var APPSTORE = 'https://apps.apple.com/app/id';
   var H = 56, ROLL_MS = 30000;
+  var POS = D.pos === 'bottom' ? 'bottom' : 'top';
   var REF = '&referrer=utm_source%3D' + encodeURIComponent(D.ref || (SELF + '_web')) + '%26utm_medium%3Dbanner';
   var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
   // 게임 목록(이름·아이콘·스토어 주소) = 공용 games.json 한 곳(12-03 용우 d852). 못 불러오면 자기 게임 카드만 나온다
@@ -87,7 +89,7 @@
     var h = on ? H : 0;
     var r = window.devicePixelRatio || 1;
     var w = window.innerWidth, ch = Math.max(1, window.innerHeight - h);
-    document.body.style.paddingTop = h + 'px';
+    document.body.style[POS === 'top' ? 'paddingTop' : 'paddingBottom'] = h + 'px';
     if (canvas.style.width !== w + 'px' || canvas.style.height !== ch + 'px' || canvas.width !== Math.round(w * r)) {
       canvas.style.width = w + 'px'; canvas.style.height = ch + 'px';
       canvas.width = Math.round(w * r); canvas.height = Math.round(ch * r);
@@ -106,8 +108,8 @@
   if (bar || !cards.length) return;
   var st = document.createElement('style');
   st.textContent =
-    '#hlg-bar{position:fixed;left:0;right:0;top:0;height:' + H + 'px;z-index:10000;display:flex;align-items:center;gap:10px;' +
-    'padding:0 10px;box-sizing:border-box;background:#1d4f5c;border-bottom:1px solid rgba(0,0,0,.35);font:600 14px/1.2 system-ui,sans-serif;color:#fff;text-align:left}' +
+    '#hlg-bar{position:fixed;left:0;right:0;' + POS + ':0;height:' + H + 'px;z-index:10000;display:flex;align-items:center;gap:10px;' +
+    'padding:0 10px;box-sizing:border-box;background:#1d4f5c;border-' + (POS === 'top' ? 'bottom' : 'top') + ':1px solid rgba(0,0,0,.35);font:600 14px/1.2 system-ui,sans-serif;color:#fff;text-align:left}' +
     '#hlg-bar .c{flex:1;min-width:0;display:flex;align-items:center;gap:10px;transition:opacity .35s}' +
     '#hlg-bar img{width:40px;height:40px;border-radius:9px;flex:none}' +
     '#hlg-bar .tx{flex:1;min-width:0}#hlg-bar b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
