@@ -2,7 +2,7 @@
 # RetroDoc(리퍼닥) 웹 올리기 — retrodoc.humblelogicgames.com (공유 배포 E9J6GG9P8BB1L, 버킷 hlg-sites-367836725145/retrodoc/)
 # /play/ 는 이 배포에서 파인폴드 전용 경로 규칙(hlg-sites-play)이 쓰고 있어 초대 웹은 /ask/ 에 둔다.
 #   ./publish.sh ask [폴더]    친구 초대 웹 → /ask/
-#   ./publish.sh test [폴더]   같은 묶음을 DNS 전 시험 주소 d2ohvc6lscz9ic.cloudfront.net/743a79ca719120b5aa9fe385/ 에 (repairpuzzle이 빌드할 때마다 돌림. 기본 폴더 ~/Projects/repairpuzzle-retrodoc/build/share_web)
+#     (repairpuzzle이 빌드할 때마다 돌림. 기본 폴더 ~/Projects/repairpuzzle-retrodoc/build/share_web)
 #   ./publish.sh home          출시 전 홈페이지 → / (webgames)
 # 캐시 무효화 경로는 라우터가 바꾼 뒤의 경로(/retrodoc/ask/*)여야 한다 — 겉 주소(/ask/*)로 하면 캐시가 안 지워진다(12-19 191 때 옛 m/ 이 나옴).
 # ask: index.html 에 공유 미리보기(ask_og.html)를 끼워 올리고, .gz 는 Content-Encoding 없이(페이지가 직접 품),
