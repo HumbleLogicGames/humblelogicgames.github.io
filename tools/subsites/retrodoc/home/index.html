@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RetroDoc · 리퍼닥 — Coming soon</title>
+<meta name="description" content="A repair puzzle game: take apart, clean and fix old gadgets at a little repair shop in a city of the future. Coming soon.">
+<link rel="canonical" href="https://retrodoc.humblelogicgames.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Humble Logic Games">
+<meta property="og:url" content="https://retrodoc.humblelogicgames.com/">
+<meta property="og:title" content="리퍼닥 RetroDoc — 미래 도시의 수리 퍼즐">
+<meta property="og:description" content="옛 기기를 분해하고 청소하고 고치는 수리 퍼즐 게임. 곧 출시됩니다.">
+<meta property="og:image" content="https://retrodoc.humblelogicgames.com/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="리퍼닥 RetroDoc — 미래 도시의 수리 퍼즐">
+<meta name="twitter:description" content="옛 기기를 분해하고 청소하고 고치는 수리 퍼즐 게임. 곧 출시됩니다.">
+<meta name="twitter:image" content="https://retrodoc.humblelogicgames.com/assets/og.jpg">
+<link rel="icon" href="https://humblelogicgames.com/assets/banner/promo/retrodoc.jpg">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#07181c;color:#faf0d8;font:17px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:end;overflow:hidden;
+  background:#07181c url(assets/shop.jpg) center 30%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,24,28,0) 35%,rgba(7,24,28,.82) 68%,#07181c 100%)}
+.doc{position:absolute;right:max(2vw,calc(50% - 520px));bottom:0;height:min(78vh,760px);z-index:1;pointer-events:none}
+.box{position:relative;z-index:2;max-width:1040px;width:100%;margin:0 auto;padding:0 24px max(48px,env(safe-area-inset-bottom))}
+small{display:block;letter-spacing:5px;color:#97dbcb;font-size:13px;font-weight:600}
+h1{margin:6px 0 4px;font-size:clamp(44px,9vw,84px);line-height:1;letter-spacing:-2px;color:#ffbd70}
+h1 span{display:block;font-size:.42em;letter-spacing:0;color:#faf0d8;margin-top:10px}
+p{max-width:30em;margin:14px 0 22px;color:#e6dcc4}
+.soon{display:inline-block;padding:10px 20px;border-radius:999px;background:#fec07e;color:#09262a;font-weight:800}
+footer{padding:22px 24px 30px;text-align:center;font-size:13px;color:#8fb3ad}
+footer a{color:#cfe3e6}
+@media (max-width:700px){.doc{height:52vh;right:-6vw;opacity:.95}.box{padding-top:40vh}p{max-width:none}}
+</style>
+</head>
+<body>
+<main class="hero">
+  <img class="doc" src="assets/doc.webp" alt="">
+  <div class="box">
+    <small>REPAIR PUZZLE</small>
+    <h1>RetroDoc<span data-ko="리퍼닥">RetroDoc</span></h1>
+    <p data-ko="옛 기기를 분해하고, 청소하고, 고치는 수리 퍼즐 게임. 미래 도시의 작은 수리점에서 손님들이 가져온 물건을 되살려 주세요.">A repair puzzle game. Take apart, clean and fix old gadgets brought to a little repair shop in a city of the future.</p>
+    <span class="soon" data-ko="곧 출시">Coming soon</span>
+  </div>
+</main>
+<footer>© <a href="https://humblelogicgames.com/">Humble Logic Games</a></footer>
+<script>
+// 한국어 브라우저면 한국어 문구로(번역 문구는 data-ko). 영문 부제는 숨김
+if (/^ko/i.test(navigator.language || '')) {
+  document.documentElement.lang = 'ko';
+  document.querySelectorAll('[data-ko]').forEach(function (e) { e.textContent = e.dataset.ko; });
+} else { var s = document.querySelector('h1 span'); if (s) s.remove(); }
+</script>
+</body>
+</html>

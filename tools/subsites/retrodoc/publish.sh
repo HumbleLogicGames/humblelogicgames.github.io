@@ -1,0 +1,61 @@
+#!/bin/bash
+# RetroDoc(리퍼닥) 웹 올리기 — retrodoc.humblelogicgames.com (공유 배포 E9J6GG9P8BB1L, 버킷 hlg-sites-367836725145/retrodoc/)
+# /play/ 는 이 배포에서 파인폴드 전용 경로 규칙(hlg-sites-play)이 쓰고 있어 초대 웹은 /ask/ 에 둔다.
+#   ./publish.sh ask [폴더]    친구 초대 웹 → /ask/ (repairpuzzle이 빌드할 때마다 돌림. 기본 폴더 ~/Projects/repairpuzzle-retrodoc/build/share_web)
+#   ./publish.sh home          출시 전 홈페이지 → / (webgames)
+# ask: index.html 에 공유 미리보기(ask_og.html)를 끼워 올리고, .gz 는 Content-Encoding 없이(페이지가 직접 품),
+#       m/ 는 이름 그대로·목록 막힘(403), 폴더에 없는 옛 파일은 지움. 끝나면 캐시 무효화가 끝날 때까지 기다리고 라이브와 대조한다.
+set -euo pipefail
+HERE=$(cd "$(dirname "$0")" && pwd)
+B=hlg-sites-367836725145; DIST=E9J6GG9P8BB1L; RG=ap-northeast-2; HOST=https://retrodoc.humblelogicgames.com
+# DNS 가 아직 없으면 배포 IP 로 바로 붙는다(--resolve, 인증서는 *.humblelogicgames.com)
+if host retrodoc.humblelogicgames.com >/dev/null 2>&1; then RES=(); else IP=$(dig +short d2ohvc6lscz9ic.cloudfront.net | grep -E '^[0-9.]+$' | head -1); RES=(--resolve retrodoc.humblelogicgames.com:443:$IP); fi
+get() { curl -s ${RES[@]+"${RES[@]}"} "$HOST$1" "${@:2}"; }
+
+invalidate() {
+  local id; id=$(aws cloudfront create-invalidation --distribution-id $DIST --paths "$@" --query Invalidation.Id --output text)
+  echo "캐시 무효화 $id … 기다리는 중"; aws cloudfront wait invalidation-completed --distribution-id $DIST --id "$id"; echo "캐시 무효화 끝"
+}
+
+case "${1:-}" in
+ask)
+  S=${2:-$HOME/Projects/repairpuzzle-retrodoc/build/share_web}; S=${S%/}
+  for f in index.html index.js index.wasm.gz index.pck.gz; do [ -f "$S/$f" ] || { echo "❌ $S/$f 없음"; exit 1; }; done
+  [ -d "$S/m" ] || { echo "❌ $S/m 없음"; exit 1; }
+  bad=$(find "$S" -type f \( -iname '*key*' -o -iname '*.json' -o -name '.*' \) | head -5)
+  [ -z "$bad" ] || { echo "❌ 올리면 안 되는 파일:"; echo "$bad"; exit 1; }
+  extra=$(find "$S" -type f ! -path "$S/m/*.bin" ! -name 'index.html' ! -name 'index.js' ! -name 'index.wasm.gz' ! -name 'index.pck.gz' ! -name 'index.audio.worklet.js' ! -name 'index.worker.js' | head -5)
+  [ -z "$extra" ] || { echo "❌ 모르는 파일(이 스크립트가 형식을 모름) — webgames에 알려 주세요:"; echo "$extra"; exit 1; }
+  T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+  python3 - "$S/index.html" "$HERE/ask_og.html" "$T/index.html" <<'PY'
+import sys, re
+html = open(sys.argv[1], encoding='utf-8').read(); og = open(sys.argv[2], encoding='utf-8').read().strip()
+if 'property="og:' in html: sys.exit('❌ index.html 에 이미 og 태그가 있음 — 미리보기는 ask_og.html 한 곳에서만')
+m = re.search(r'</title>', html, re.I)
+if not m: sys.exit('❌ index.html 에 <title> 이 없어 미리보기를 끼울 자리가 없음')
+open(sys.argv[3], 'w', encoding='utf-8').write(html[:m.end()] + '\n' + og + html[m.end():])
+PY
+  D=s3://$B/retrodoc/ask
+  aws s3 cp "$T/index.html" $D/index.html --content-type "text/html; charset=utf-8" --cache-control no-cache --region $RG >/dev/null
+  for f in index.js index.audio.worklet.js index.worker.js; do [ -f "$S/$f" ] && aws s3 cp "$S/$f" $D/$f --content-type application/javascript --cache-control "public, max-age=300" --region $RG >/dev/null; done
+  for f in index.wasm.gz index.pck.gz; do aws s3 cp "$S/$f" $D/$f --content-type application/octet-stream --cache-control "public, max-age=300" --region $RG >/dev/null; done
+  aws s3 sync "$S/m" $D/m --delete --exact-timestamps --exclude '*' --include '*.bin' --content-type application/octet-stream --cache-control "public, max-age=3600" --region $RG --only-show-errors
+  # 루트 쪽 옛 파일 정리(m/ 와 위에서 올린 것 말고)
+  aws s3 ls $D/ --region $RG | awk '$1!="PRE"{print $4}' | while read -r f; do [ -f "$S/$f" ] || { aws s3 rm "$D/$f" --region $RG >/dev/null; echo "  지움 $f"; }; done
+  invalidate "/ask/*"
+  n=0; for f in index.js index.wasm.gz index.pck.gz; do get /ask/$f | cmp -s - "$S/$f" || { echo "❌ 라이브 $f 가 원본과 다름"; n=1; }; done
+  get /ask/ | cmp -s - "$T/index.html" || { echo "❌ 라이브 index.html 이 올린 것과 다름"; n=1; }
+  m=0; for f in $(ls "$S/m" | head -3); do get /ask/m/$f | cmp -s - "$S/m/$f" || m=1; done; [ $m = 0 ] || { echo "❌ m/ 파일이 원본과 다름"; n=1; }
+  enc=$(get /ask/index.pck.gz -o /dev/null -D - | grep -ic '^content-encoding' || true); [ "$enc" = 0 ] || { echo "❌ .gz 에 Content-Encoding 이 붙음"; n=1; }
+  c=$(get /ask/m/ -o /dev/null -w '%{http_code}'); [ "$c" = 403 ] || { echo "❌ m/ 목록이 $c (403 이어야 함)"; n=1; }
+  [ $n = 0 ] && echo "✅ 올림: $HOST/ask/  (m/ $(ls "$S/m" | wc -l | tr -d ' ')개, 목록 403, .gz 그대로)" || exit 1
+  ;;
+home)
+  D=s3://$B/retrodoc
+  aws s3 sync "$HERE/home" $D/ --delete --exclude '*' --include '*.html' --exclude 'ask/*' --cache-control no-cache --content-type "text/html; charset=utf-8" --region $RG
+  aws s3 sync "$HERE/home" $D/ --delete --exclude '*.html' --exclude '.*' --exclude 'ask/*' --cache-control "public, max-age=86400" --region $RG
+  invalidate "/" "/index.html" "/assets/*"
+  get / | cmp -s - "$HERE/home/index.html" && echo "✅ 올림: $HOST/" || { echo "❌ 라이브 홈이 다름"; exit 1; }
+  ;;
+*) sed -n 2,6p "$0"; exit 1 ;;
+esac
