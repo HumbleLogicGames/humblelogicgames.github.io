@@ -4,8 +4,8 @@
 #   ./publish.sh ask [폴더]    친구 초대 웹 → /ask/
 #   ./publish.sh test [폴더]   같은 묶음을 DNS 전 시험 주소 d2ohvc6lscz9ic.cloudfront.net/743a79ca719120b5aa9fe385/ 에 (repairpuzzle이 빌드할 때마다 돌림. 기본 폴더 ~/Projects/repairpuzzle-retrodoc/build/share_web)
 #   ./publish.sh home          출시 전 홈페이지 → / (webgames)
-# 캐시 무효화 경로는 라우터가 바꾼 뒤의 경로(/retrodoc/ask/*, /d2ohvc6lscz9ic/<폴더>/*)여야 한다 — 겉 주소(/ask/*)로 하면 캐시가 안 지워진다(12-19 191 때 옛 m/ 이 나옴).
-# ask·test: index.html 에 공유 미리보기(ask_og.html)를 끼워 올리고, .gz 는 Content-Encoding 없이(페이지가 직접 품),
+# 캐시 무효화 경로는 라우터가 바꾼 뒤의 경로(/retrodoc/ask/*)여야 한다 — 겉 주소(/ask/*)로 하면 캐시가 안 지워진다(12-19 191 때 옛 m/ 이 나옴).
+# ask: index.html 에 공유 미리보기(ask_og.html)를 끼워 올리고, .gz 는 Content-Encoding 없이(페이지가 직접 품),
 #       m/ 는 이름 그대로·목록 막힘(403), 폴더에 없는 옛 파일은 지움. 끝나면 캐시 무효화가 끝날 때까지 기다리고 라이브와 대조한다.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -20,9 +20,8 @@ invalidate() {
 }
 
 case "${1:-}" in
-ask|test)
-  if [ "$1" = ask ]; then D=s3://$B/retrodoc/ask; INV="/retrodoc/ask/*"; URL=$HOST/ask; G=(${RES[@]+"${RES[@]}"});
-  else TD=743a79ca719120b5aa9fe385; D=s3://$B/d2ohvc6lscz9ic/$TD; INV="/d2ohvc6lscz9ic/$TD/*"; URL=https://d2ohvc6lscz9ic.cloudfront.net/$TD; G=(); fi
+ask)
+  D=s3://$B/retrodoc/ask; INV="/retrodoc/ask/*"; URL=$HOST/ask; G=(${RES[@]+"${RES[@]}"})
   getp() { curl -s ${G[@]+"${G[@]}"} "$URL$1" "${@:2}"; }
   S=${2:-$HOME/Projects/repairpuzzle-retrodoc/build/share_web}; S=${S%/}
   for f in index.html index.js index.wasm.gz index.pck.gz; do [ -f "$S/$f" ] || { echo "❌ $S/$f 없음"; exit 1; }; done
