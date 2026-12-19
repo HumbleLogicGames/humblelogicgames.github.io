@@ -1,9 +1,11 @@
 #!/bin/bash
 # RetroDoc(리퍼닥) 웹 올리기 — retrodoc.humblelogicgames.com (공유 배포 E9J6GG9P8BB1L, 버킷 hlg-sites-367836725145/retrodoc/)
 # /play/ 는 이 배포에서 파인폴드 전용 경로 규칙(hlg-sites-play)이 쓰고 있어 초대 웹은 /ask/ 에 둔다.
-#   ./publish.sh ask [폴더]    친구 초대 웹 → /ask/ (repairpuzzle이 빌드할 때마다 돌림. 기본 폴더 ~/Projects/repairpuzzle-retrodoc/build/share_web)
+#   ./publish.sh ask [폴더]    친구 초대 웹 → /ask/
+#   ./publish.sh test [폴더]   같은 묶음을 DNS 전 시험 주소 d2ohvc6lscz9ic.cloudfront.net/743a79ca719120b5aa9fe385/ 에 (repairpuzzle이 빌드할 때마다 돌림. 기본 폴더 ~/Projects/repairpuzzle-retrodoc/build/share_web)
 #   ./publish.sh home          출시 전 홈페이지 → / (webgames)
-# ask: index.html 에 공유 미리보기(ask_og.html)를 끼워 올리고, .gz 는 Content-Encoding 없이(페이지가 직접 품),
+# 캐시 무효화 경로는 라우터가 바꾼 뒤의 경로(/retrodoc/ask/*, /d2ohvc6lscz9ic/<폴더>/*)여야 한다 — 겉 주소(/ask/*)로 하면 캐시가 안 지워진다(12-19 191 때 옛 m/ 이 나옴).
+# ask·test: index.html 에 공유 미리보기(ask_og.html)를 끼워 올리고, .gz 는 Content-Encoding 없이(페이지가 직접 품),
 #       m/ 는 이름 그대로·목록 막힘(403), 폴더에 없는 옛 파일은 지움. 끝나면 캐시 무효화가 끝날 때까지 기다리고 라이브와 대조한다.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -18,7 +20,10 @@ invalidate() {
 }
 
 case "${1:-}" in
-ask)
+ask|test)
+  if [ "$1" = ask ]; then D=s3://$B/retrodoc/ask; INV="/retrodoc/ask/*"; URL=$HOST/ask; G=(${RES[@]+"${RES[@]}"});
+  else TD=743a79ca719120b5aa9fe385; D=s3://$B/d2ohvc6lscz9ic/$TD; INV="/d2ohvc6lscz9ic/$TD/*"; URL=https://d2ohvc6lscz9ic.cloudfront.net/$TD; G=(); fi
+  getp() { curl -s ${G[@]+"${G[@]}"} "$URL$1" "${@:2}"; }
   S=${2:-$HOME/Projects/repairpuzzle-retrodoc/build/share_web}; S=${S%/}
   for f in index.html index.js index.wasm.gz index.pck.gz; do [ -f "$S/$f" ] || { echo "❌ $S/$f 없음"; exit 1; }; done
   [ -d "$S/m" ] || { echo "❌ $S/m 없음"; exit 1; }
@@ -35,26 +40,25 @@ m = re.search(r'</title>', html, re.I)
 if not m: sys.exit('❌ index.html 에 <title> 이 없어 미리보기를 끼울 자리가 없음')
 open(sys.argv[3], 'w', encoding='utf-8').write(html[:m.end()] + '\n' + og + html[m.end():])
 PY
-  D=s3://$B/retrodoc/ask
   aws s3 cp "$T/index.html" $D/index.html --content-type "text/html; charset=utf-8" --cache-control no-cache --region $RG >/dev/null
   for f in index.js index.audio.worklet.js index.worker.js; do [ -f "$S/$f" ] && aws s3 cp "$S/$f" $D/$f --content-type application/javascript --cache-control "public, max-age=300" --region $RG >/dev/null; done
   for f in index.wasm.gz index.pck.gz; do aws s3 cp "$S/$f" $D/$f --content-type application/octet-stream --cache-control "public, max-age=300" --region $RG >/dev/null; done
-  aws s3 sync "$S/m" $D/m --delete --exact-timestamps --exclude '*' --include '*.bin' --content-type application/octet-stream --cache-control "public, max-age=3600" --region $RG --only-show-errors
+  aws s3 sync "$S/m" $D/m --delete --exact-timestamps --exclude '*' --include '*.bin' --content-type application/octet-stream --cache-control "public, max-age=300" --region $RG --only-show-errors
   # 루트 쪽 옛 파일 정리(m/ 와 위에서 올린 것 말고)
   aws s3 ls $D/ --region $RG | awk '$1!="PRE"{print $4}' | while read -r f; do [ -f "$S/$f" ] || { aws s3 rm "$D/$f" --region $RG >/dev/null; echo "  지움 $f"; }; done
-  invalidate "/ask/*"
-  n=0; for f in index.js index.wasm.gz index.pck.gz; do get /ask/$f | cmp -s - "$S/$f" || { echo "❌ 라이브 $f 가 원본과 다름"; n=1; }; done
-  get /ask/ | cmp -s - "$T/index.html" || { echo "❌ 라이브 index.html 이 올린 것과 다름"; n=1; }
-  m=0; for f in $(ls "$S/m" | head -3); do get /ask/m/$f | cmp -s - "$S/m/$f" || m=1; done; [ $m = 0 ] || { echo "❌ m/ 파일이 원본과 다름"; n=1; }
-  enc=$(get /ask/index.pck.gz -o /dev/null -D - | grep -ic '^content-encoding' || true); [ "$enc" = 0 ] || { echo "❌ .gz 에 Content-Encoding 이 붙음"; n=1; }
-  c=$(get /ask/m/ -o /dev/null -w '%{http_code}'); [ "$c" = 403 ] || { echo "❌ m/ 목록이 $c (403 이어야 함)"; n=1; }
-  [ $n = 0 ] && echo "✅ 올림: $HOST/ask/  (m/ $(ls "$S/m" | wc -l | tr -d ' ')개, 목록 403, .gz 그대로)" || exit 1
+  invalidate "$INV"
+  n=0; for f in index.js index.wasm.gz index.pck.gz; do getp /$f | cmp -s - "$S/$f" || { echo "❌ 라이브 $f 가 원본과 다름"; n=1; }; done
+  getp / | cmp -s - "$T/index.html" || { echo "❌ 라이브 index.html 이 올린 것과 다름"; n=1; }
+  m=0; for f in $(ls "$S/m"); do getp /m/$f | cmp -s - "$S/m/$f" || m=$((m+1)); done; [ $m = 0 ] || { echo "❌ m/ 파일 $m 개가 원본과 다름"; n=1; }
+  enc=$(getp /index.pck.gz -o /dev/null -D - | grep -ic '^content-encoding' || true); [ "$enc" = 0 ] || { echo "❌ .gz 에 Content-Encoding 이 붙음"; n=1; }
+  c=$(getp /m/ -o /dev/null -w '%{http_code}'); [ "$c" = 403 ] || { echo "❌ m/ 목록이 $c (403 이어야 함)"; n=1; }
+  [ $n = 0 ] && echo "✅ 올림: $URL/  (m/ $(ls "$S/m" | wc -l | tr -d ' ')개, 목록 403, .gz 그대로)" || exit 1
   ;;
 home)
   D=s3://$B/retrodoc
   aws s3 sync "$HERE/home" $D/ --delete --exclude '*' --include '*.html' --exclude 'ask/*' --cache-control no-cache --content-type "text/html; charset=utf-8" --region $RG
   aws s3 sync "$HERE/home" $D/ --delete --exclude '*.html' --exclude '.*' --exclude 'ask/*' --cache-control "public, max-age=86400" --region $RG
-  invalidate "/" "/index.html" "/assets/*"
+  invalidate "/retrodoc/" "/retrodoc/index.html" "/retrodoc/assets/*"
   get / | cmp -s - "$HERE/home/index.html" && echo "✅ 올림: $HOST/" || { echo "❌ 라이브 홈이 다름"; exit 1; }
   ;;
 *) sed -n 2,6p "$0"; exit 1 ;;

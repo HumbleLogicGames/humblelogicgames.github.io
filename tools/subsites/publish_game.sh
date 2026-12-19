@@ -25,5 +25,6 @@ put index.js application/javascript "public, max-age=300"
 putgz index.wasm application/wasm
 putgz index.pck application/octet-stream
 for f in index.png index.icon.png index.apple-touch-icon.png; do [ -f "$f" ] && put "$f" image/png "public, max-age=86400"; done
-aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/game/*" --query Invalidation.Id --output text
+# invalidate the path after the router rewrite (shared hosts: /<host>/game/*), not the viewer path
+aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/$P/*" --query Invalidation.Id --output text
 echo "https://$HOST.humblelogicgames.com/game/"
