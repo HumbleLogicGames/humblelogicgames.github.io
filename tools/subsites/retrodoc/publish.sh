@@ -3,6 +3,8 @@
 # /play/ 는 이 배포에서 파인폴드 전용 경로 규칙(hlg-sites-play)이 쓰고 있어 초대 웹은 /ask/ 에 둔다.
 #   ./publish.sh ask [폴더]    친구 초대 웹 → /ask/
 #     (repairpuzzle이 빌드할 때마다 돌림. 기본 폴더 ~/Projects/repairpuzzle-retrodoc/build/share_web)
+#   ./publish.sh models [폴더]  앱이 받는 모델 → /models/<sha256>.bin (repairpuzzle. 기본 폴더 ~/Projects/repairpuzzle-retrodoc/build/content_store)
+#     이름 = 내용 SHA-256 이라 한 번 올린 파일은 안 바뀐다. 옛 앱이 옛 파일을 계속 받으므로 지우지 않는다(무효화도 없음).
 #   ./publish.sh home          출시 전 홈페이지 → / (webgames)
 # 캐시 무효화 경로는 라우터가 바꾼 뒤의 경로(/retrodoc/ask/*)여야 한다 — 겉 주소(/ask/*)로 하면 캐시가 안 지워진다(12-19 191 때 옛 m/ 이 나옴).
 # ask: index.html 에 공유 미리보기(ask_og.html)를 끼워 올리고, .gz 는 Content-Encoding 없이(페이지가 직접 품),
@@ -53,12 +55,31 @@ PY
   c=$(getp /m/ -o /dev/null -w '%{http_code}'); [ "$c" = 403 ] || { echo "❌ m/ 목록이 $c (403 이어야 함)"; n=1; }
   [ $n = 0 ] && echo "✅ 올림: $URL/  (m/ $(ls "$S/m" | wc -l | tr -d ' ')개, 목록 403, .gz 그대로)" || exit 1
   ;;
+models)
+  D=s3://$B/retrodoc/models; S=${2:-$HOME/Projects/repairpuzzle-retrodoc/build/content_store}; S=${S%/}
+  [ -d "$S" ] || { echo "❌ $S 폴더 없음"; exit 1; }
+  bad=$(find "$S" -mindepth 1 | sed "s|^$S/||" | grep -vE '^[0-9a-f]{64}\.bin$' | head -5 || true)
+  [ -z "$bad" ] || { echo "❌ <sha256>.bin 이 아닌 것이 있음:"; echo "$bad"; exit 1; }
+  N=$(find "$S" -type f | wc -l | tr -d ' '); [ "$N" -gt 0 ] || { echo "❌ 올릴 파일 없음"; exit 1; }
+  bad=$(cd "$S" && shasum -a 256 *.bin | awk '$1".bin"!=$2{print $2}' | head -5)
+  [ -z "$bad" ] || { echo "❌ 이름과 내용의 SHA-256 이 다름:"; echo "$bad"; exit 1; }
+  aws s3 sync "$S" $D --size-only --exclude '*' --include '*.bin' --content-type application/octet-stream --cache-control "public, max-age=31536000, immutable" --region $RG --only-show-errors
+  # 라이브 대조: 받은 내용의 SHA-256 = 이름
+  export HOST R0="${RES[0]:-}" R1="${RES[1]:-}"
+  bad=$(cd "$S" && ls | xargs -P 6 -I{} bash -c 'h=$(curl -s --retry 2 ${R0:+"$R0" "$R1"} "$HOST/models/$1" | shasum -a 256 | cut -c1-64); [ "$h.bin" = "$1" ] || echo "$1"' _ {})
+  n=0; [ -z "$bad" ] || { echo "❌ 라이브가 원본과 다름 $(echo "$bad" | wc -l | tr -d ' ')개:"; echo "$bad" | head -5; n=1; }
+  h=$(get "/models/$(ls "$S" | head -1)" -o /dev/null -D - | tr -d '\r')
+  echo "$h" | grep -qi '^cache-control:.*immutable' || { echo "❌ Cache-Control immutable 이 없음"; n=1; }
+  ! echo "$h" | grep -qi '^content-encoding' || { echo "❌ Content-Encoding 이 붙음"; n=1; }
+  c=$(get /models/ -o /dev/null -w '%{http_code}'); [ "$c" = 403 ] || { echo "❌ models/ 목록이 $c (403 이어야 함)"; n=1; }
+  [ $n = 0 ] && echo "✅ 올림: $HOST/models/  (이번 폴더 ${N}개 모두 라이브와 같음, 목록 403, 옛 파일은 그대로 둠)" || exit 1
+  ;;
 home)
   D=s3://$B/retrodoc
-  aws s3 sync "$HERE/home" $D/ --delete --exclude '*' --include '*.html' --exclude 'ask/*' --cache-control no-cache --content-type "text/html; charset=utf-8" --region $RG
-  aws s3 sync "$HERE/home" $D/ --delete --exclude '*.html' --exclude '.*' --exclude 'ask/*' --cache-control "public, max-age=86400" --region $RG
+  aws s3 sync "$HERE/home" $D/ --delete --exclude '*' --include '*.html' --exclude 'ask/*' --exclude 'models/*' --cache-control no-cache --content-type "text/html; charset=utf-8" --region $RG
+  aws s3 sync "$HERE/home" $D/ --delete --exclude '*.html' --exclude '.*' --exclude 'ask/*' --exclude 'models/*' --cache-control "public, max-age=86400" --region $RG
   invalidate "/retrodoc/" "/retrodoc/index.html" "/retrodoc/assets/*"
   get / | cmp -s - "$HERE/home/index.html" && echo "✅ 올림: $HOST/" || { echo "❌ 라이브 홈이 다름"; exit 1; }
   ;;
-*) sed -n 2,6p "$0"; exit 1 ;;
+*) sed -n 2,8p "$0"; exit 1 ;;
 esac
