@@ -1,11 +1,15 @@
 #!/bin/bash
 # Upload a Godot HTML5 export to <host>.humblelogicgames.com/game/ (12-18: public playable links for the
 # YouTube Playables application). publish.py keeps game/* (KEEP), so intro-page publishes never delete it.
-#   usage: tools/subsites/publish_game.sh <host> <export dir with index.html/js/wasm/pck>
+#   usage: RL_VERSION=<ver> RL_WHY="…" [RL_SESSION=…] [RL_OK=…] tools/subsites/publish_game.sh <host> <export dir with index.html/js/wasm/pck>
 #   spider/sudoku/mahjong/solitaire = own bucket root distribution (needs the hlg-index function for /game/),
 #   other hosts = shared bucket folder (router.js maps /game/ -> <host>/game/index.html).
 set -euo pipefail
 HOST=$1; SRC=$2
+# 밖으로 나가는 배포는 releaselog 에 적는다(release, 용우 12-22). 올리기 전에 값을 받아 두고 다 올린 뒤 적는다.
+#   RL_VERSION=<게임 버전> RL_WHY="무엇을 왜" [RL_SESSION=<요청 세션>] [RL_OK=<결정 번호·근거>] 를 앞에 붙여 돌린다.
+: "${RL_VERSION:?RL_VERSION=<게임 버전> 이 필요합니다(releaselog)}" "${RL_WHY:?RL_WHY=\"무엇을 왜\" 가 필요합니다(releaselog)}"
+case "$HOST" in pinefold) RL_GAME=paperjigsaw ;; *) RL_GAME=$HOST ;; esac
 REGION=ap-northeast-2
 case "$HOST" in
   spider)   B=spider-web-367836725145;   P=game;          DIST=EQ6YP7SAQAAPS ;;
@@ -28,3 +32,5 @@ for f in index.png index.icon.png index.apple-touch-icon.png; do [ -f "$f" ] && 
 # invalidate the path after the router rewrite (shared hosts: /<host>/game/*), not the viewer path
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/$P/*" --query Invalidation.Id --output text
 echo "https://$HOST.humblelogicgames.com/game/"
+releaselog add --game "$RL_GAME" --on web --version "$RL_VERSION" --status live --why "$RL_WHY" ${RL_SESSION:+--session "$RL_SESSION"} ${RL_OK:+--ok "$RL_OK"} \
+  || echo "⚠ releaselog 기록 실패 — 직접: releaselog add --game $RL_GAME --on web --version $RL_VERSION --status live --why \"…\""

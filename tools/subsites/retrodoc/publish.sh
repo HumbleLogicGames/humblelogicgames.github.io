@@ -1,7 +1,7 @@
 #!/bin/bash
 # RetroDoc(리퍼닥) 웹 올리기 — retrodoc.humblelogicgames.com (공유 배포 E9J6GG9P8BB1L, 버킷 hlg-sites-367836725145/retrodoc/)
 # /play/ 는 이 배포에서 파인폴드 전용 경로 규칙(hlg-sites-play)이 쓰고 있어 초대 웹은 /ask/ 에 둔다.
-#   ./publish.sh ask [폴더]    친구 초대 웹 → /ask/
+#   RL_VERSION=<버전> RL_WHY="…" ./publish.sh ask [폴더]    친구 초대 웹 → /ask/ (올린 뒤 releaselog 에 한 줄 적음)
 #     (repairpuzzle이 빌드할 때마다 돌림. 기본 폴더 ~/Projects/repairpuzzle-retrodoc/build/share_web)
 #   ./publish.sh models [폴더]  앱이 받는 모델 → /models/<sha256>.bin (repairpuzzle. 기본 폴더 ~/Projects/repairpuzzle-retrodoc/build/content_store)
 #     이름 = 내용 SHA-256 이라 한 번 올린 파일은 안 바뀐다. 옛 앱이 옛 파일을 계속 받으므로 지우지 않는다(무효화도 없음).
@@ -23,6 +23,10 @@ invalidate() {
 
 case "${1:-}" in
 ask)
+  # 밖으로 나가는 배포는 releaselog 에 적는다(release, 용우 12-22). 올리기 전에 값을 받아 두고 다 올린 뒤 적는다.
+  #   RL_VERSION=<게임 버전> RL_WHY="무엇을 왜" [RL_SESSION=<요청 세션>] [RL_OK=<결정 번호·근거>] 를 앞에 붙여 돌린다.
+  : "${RL_VERSION:?RL_VERSION=<게임 버전> 이 필요합니다(releaselog)}" "${RL_WHY:?RL_WHY=\"무엇을 왜\" 가 필요합니다(releaselog)}"
+  RL_GAME=retrodoc
   D=s3://$B/retrodoc/ask; INV="/retrodoc/ask/*"; URL=$HOST/ask; G=(${RES[@]+"${RES[@]}"})
   getp() { curl -s ${G[@]+"${G[@]}"} "$URL$1" "${@:2}"; }
   S=${2:-$HOME/Projects/repairpuzzle-retrodoc/build/share_web}; S=${S%/}
@@ -53,7 +57,10 @@ PY
   m=0; for f in $(ls "$S/m"); do getp /m/$f | cmp -s - "$S/m/$f" || m=$((m+1)); done; [ $m = 0 ] || { echo "❌ m/ 파일 $m 개가 원본과 다름"; n=1; }
   enc=$(getp /index.pck.gz -o /dev/null -D - | grep -ic '^content-encoding' || true); [ "$enc" = 0 ] || { echo "❌ .gz 에 Content-Encoding 이 붙음"; n=1; }
   c=$(getp /m/ -o /dev/null -w '%{http_code}'); [ "$c" = 403 ] || { echo "❌ m/ 목록이 $c (403 이어야 함)"; n=1; }
-  [ $n = 0 ] && echo "✅ 올림: $URL/  (m/ $(ls "$S/m" | wc -l | tr -d ' ')개, 목록 403, .gz 그대로)" || exit 1
+  [ $n = 0 ] || exit 1
+  echo "✅ 올림: $URL/  (m/ $(ls "$S/m" | wc -l | tr -d ' ')개, 목록 403, .gz 그대로)"
+  releaselog add --game "$RL_GAME" --on web --version "$RL_VERSION" --status live --why "$RL_WHY" ${RL_SESSION:+--session "$RL_SESSION"} ${RL_OK:+--ok "$RL_OK"} \
+    || echo "⚠ releaselog 기록 실패 — 직접: releaselog add --game $RL_GAME --on web --version $RL_VERSION --status live --why \"…\""
   ;;
 models)
   D=s3://$B/retrodoc/models; S=${2:-$HOME/Projects/repairpuzzle-retrodoc/build/content_store}; S=${S%/}
