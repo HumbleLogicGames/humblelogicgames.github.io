@@ -94,7 +94,7 @@ hometest)
   aws s3 sync "$HERE/build" s3://$B/$F/ --delete --exclude '*' --include '*.html' --cache-control no-cache --content-type "text/html; charset=utf-8" --region $RG --only-show-errors
   aws s3 sync "$HERE/build" s3://$B/$F/ --delete --exclude '*.html' --exclude '.*' --cache-control "public, max-age=300" --region $RG --only-show-errors
   invalidate "/$F/*"; U=https://${F%%/*}.cloudfront.net/${F#*/}/
-  curl -s "$U" | cmp -s - "$HERE/build/index.html" && echo "✅ 시험 주소: $U" || { echo "❌ 라이브가 다름"; exit 1; }
+  curl -s "$U" | cmp -s - "$HERE/build/index.html" && echo "✅ 시험 주소: $U" || { echo "❌ 라이브가 다름 (403이면 방화벽 IP 제한: 5분 뒤 다시)"; exit 1; }
   ;;
 *) sed -n 2,9p "$0"; exit 1 ;;
 esac

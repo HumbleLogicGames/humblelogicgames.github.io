@@ -9,10 +9,11 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 HERE = Path(__file__).resolve().parent; OUT = HERE / 'build'; A = OUT / 'assets'
 P = Path.home() / 'Projects'; RD = P / 'repairpuzzle-retrodoc'; CAST = RD / 'game/cast'; DEV = RD / 'build/store_src/devices'
 TXT = P / 'marketing/aso/assets/retrodoc_listing'
-DOC = RD / 'build/art_handoff/doc_crossed/doc_crossed_full_clean.png'   # 팔짱 낀 사장님(art, 12-22)
+DOC = HERE / 'src/doc.png'   # 팔짱 낀 사장님(용우 d1468 확정) = creative raw/doc_crossed/smile 첫 장. 영상 src/doc.webm·mp4 와 같은 자리
 CAP8 = json.loads((TXT / 'langs8.json').read_text())
 TEST = '--test' in sys.argv
 LANGS = {'en': 'English', 'ko': '한국어', 'ja': '日本語', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', 'es': 'Español', 'pt': 'Português', 'de': 'Deutsch', 'fr': 'Français', 'ru': 'Русский'}
+FIX = json.loads((TXT / 'fix_lines_1222.json').read_text())   # 2~4번째 줄 새 글(aso 12-22, 용우 확인 전)
 SOON = {'en': 'Coming soon', 'ko': '곧 출시', 'ja': '近日公開', 'zh-Hans': '即将推出', 'zh-Hant': '即將推出', 'es': 'Próximamente', 'pt': 'Em breve', 'de': 'Bald erhältlich', 'fr': 'Bientôt disponible', 'ru': 'Скоро'}
 GUESTS = ['Grandma left me this. The label says ‘Summer 1989.’', 'I used to put this on my shoulder and the whole block followed.',
           'I fed this little one every day in grade school. I found it in a drawer.', 'My first cell phone. It rode on my belt when I drove the bus.']
@@ -39,10 +40,11 @@ def texts(lang):
     place = re.split(r'[,，、]\s*', b[0], maxsplit=1)[1]
     fix = b[6].split('\n'); story = b[7].split('\n')
     g = GUESTS if lang == 'en' else [(korean() if lang == 'ko' else po(lang))[x] for x in GUESTS]
+    if lang == 'fr': g = [x.replace("'", '’') for x in g]
     cap = lambda t: t.capitalize() if t.isupper() else t
     caps = CAP8[lang]['cap'][6] if lang in CAP8 else None   # 독일어 명사 대문자가 살도록 aso 그림 제목을 씀
-    return dict(lang=LANGS[lang], name=name, lead=lead, place=place[0].upper() + place[1:], say=[x.replace('\n', ' ') for x in (b[1], b[2])],
-                last=b[3], hstory=''.join(caps) if caps and lang[:2] in ('ja', 'zh') else ' '.join(caps) if caps else cap(story[0]), hfix=cap(fix[0]), fix=[x.lstrip('• ') for x in fix[1:]], guests=g, soon=SOON[lang])
+    return dict(lang=LANGS[lang], name=name, lead=lead, place=place[0].upper() + place[1:], say=[x.replace('\n', '' if lang[:2] in ('ja', 'zh') else ' ') for x in (b[1], b[2])],
+                last=b[3], hstory=''.join(caps) if caps and lang[:2] in ('ja', 'zh') else ' '.join(caps) if caps else cap(story[0]), hfix=cap(fix[0]), fix=[fix[1].lstrip('• ')] + FIX[lang], guests=g, soon=SOON[lang])
 
 
 def save(src, name, w=None, h=None, q=84):
@@ -59,7 +61,8 @@ bg = Image.open(big if big.exists() else CAST / 'title_bg.png').convert('RGB'); 
 c = bg.crop([round(v * k) for v in (700, 300, 1024, 590)]).resize((820, 734), Image.LANCZOS); s = Image.new('RGB', (1640, 734)); s.paste(c, (0, 0)); s.paste(ImageOps.mirror(c), (820, 0)); s.save(A / 'city.jpg', quality=78)
 d = Image.open(DOC).convert('RGBA'); m = d.split()[3].point(lambda v: 255 if v > 24 else 0)   # 몸에서 떨어진 점·잔티 지우기
 ImageDraw.floodfill(m, (d.width // 2, d.height // 2), 128); m = m.point(lambda v: 255 if v == 128 else 0).filter(ImageFilter.MaxFilter(3))
-d.putalpha(ImageChops.multiply(d.split()[3], m)); print('사장님', d.getbbox()); d.save(A / 'doc.webp', quality=88, method=6)
+d.putalpha(ImageChops.multiply(d.split()[3], m)); print('사장님', d.getbbox()); d.save(A / 'doc.webp', quality=86, method=6)
+for v in ('doc.webm', 'doc.mp4'): shutil.copy(HERE / 'src' / v, A / v)
 for n in ('neon_wrench_off', 'neon_tape_off'): save(CAST / f'{n}.webp', f'{n}.webp')
 for l in LANGS: save(CAST / ('retrodoc.webp' if l == 'en' else f'retrodoc_{l}.webp'), f'logo_{l}.webp', q=90)
 for n in ('diane', 'ray', 'jessica', 'frank'): save(CAST / f'{n}.webp', f'{n}.webp', w=620)
