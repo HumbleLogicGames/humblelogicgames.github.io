@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>@@TITLE@@</title>
+<meta name="description" content="@@DESC@@">
+@@HEAD@@
+<link rel="icon" href="assets/icon.jpg">
+<link rel="preload" href="assets/dohyeon.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* 밤 골목(청록)·가게 불빛(주황)·크림 글자. 첫 화면 = 가게 앞의 사장님, 다음 = 주황 제목 카드 */
+@font-face{font-family:RD;src:url(assets/dohyeon.woff2) format("woff2");font-display:swap}
+:root{--night:#04141d;--deep:#07222c;--teal:#2fb3a8;--lamp:#ff8a3d;--cream:#f7e8c4;--rust:#8f3a1c;
+  --display:RD,"Noto Sans CJK KR","Noto Sans","Arial Black",system-ui,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.65 var(--body);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+html:not([lang=en]):not([lang=ko]){--display:"Noto Sans CJK JP","Noto Sans","Segoe UI",system-ui,sans-serif}
+html:not([lang=en]):not([lang=ko]) :is(h2,h3,.soon,.place,.say p:first-child){font-weight:800}
+html:lang(ko),html:lang(ja),html:lang(zh){word-break:keep-all}
+html:lang(ja),html:lang(zh){word-break:normal}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* 첫 화면 */
+.hero{--u:calc(min(100svh,1000px)/1120);--h:min(100svh,1000px);position:relative;height:var(--h);min-height:600px;overflow:hidden;isolation:isolate;background:linear-gradient(#042436,#063545 45%,var(--night) 78%)}
+.city{position:absolute;z-index:-3;inset:0 0 auto;height:66%;background:url(assets/city.jpg) left calc(-80px) bottom 0/auto 100% repeat-x;opacity:.55;-webkit-mask:linear-gradient(#0000,#000 30% 55%,#0000);mask:linear-gradient(#0000,#000 30% 55%,#0000)}
+.scene{position:absolute;z-index:-2;right:0;top:calc(var(--u)*-380);width:calc(var(--u)*1024);height:calc(var(--u)*1820);-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}
+.scene>img{position:absolute}
+.scene .bg{inset:0;width:100%;height:100%}
+.off{opacity:0}
+.o1{left:27.54%;top:32.31%;width:27.73%;animation:buzz 9s steps(1) infinite}
+.o2{left:53.91%;top:32.31%;width:22.46%;animation:buzz 13s 2.3s steps(1) infinite}
+@keyframes buzz{0%,61%,63.5%,66%,100%{opacity:0}62%,65%{opacity:.85}64%{opacity:.45}}
+.floor{position:absolute;z-index:-1;inset:auto 0 0;height:34%;background:linear-gradient(#04141d00,var(--night))}
+#rain{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.doc{position:absolute;z-index:1;left:46.5%;bottom:calc(var(--h)*-.1);height:calc(var(--h)*.86);width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 0 34px rgba(255,138,61,.35)) drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.words{position:absolute;z-index:2;left:max(24px,calc(50% - 590px));top:50%;transform:translateY(-50%);width:min(360px,26vw)}
+.logo{width:100%;filter:drop-shadow(0 6px 0 #02101a) drop-shadow(0 0 26px rgba(255,138,61,.3))}
+h1{margin:0}
+.lead{margin:22px 0 26px;font-size:18px;text-wrap:pretty}
+.soon{display:inline-block;font:400 26px/1 var(--display);color:#ffd9a8;padding:14px 20px 12px;border:3px solid var(--lamp);border-radius:12px;text-shadow:0 0 14px var(--lamp);box-shadow:0 0 22px rgba(255,138,61,.45),inset 0 0 18px rgba(255,138,61,.28);background:#04141dcc}
+.stores{display:flex;flex-wrap:wrap;gap:10px}.stores img{height:46px;width:auto}
+.lang{position:absolute;z-index:3;right:20px;top:max(16px,env(safe-area-inset-top))}
+.lang select{font:16px var(--body);color:var(--cream);background:#04141dcc;border:1px solid #f7e8c455;border-radius:8px;padding:8px 10px;min-height:44px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* 제목 카드: 2077 */
+.card{position:relative;overflow:hidden;background:var(--lamp);color:#1b0d06}
+.card .wrap{position:relative;z-index:1;padding:clamp(56px,8vw,110px) 0 clamp(60px,8vw,120px)}
+.year{font:400 clamp(120px,27vw,350px)/.8 RD,"Arial Black",sans-serif;margin:0 0 0 -.04em;letter-spacing:-.03em}
+.place{font:400 clamp(22px,3vw,36px)/1.2 var(--display);margin:22px 0 46px}
+.say{max-width:30em;font-size:clamp(18px,1.8vw,22px)}
+.say p{margin:0 0 1.1em}.say p:first-child{font:400 clamp(28px,3.6vw,46px)/1.25 var(--display)}
+.shade{position:absolute;right:max(-12%,-160px);top:6%;height:122%;width:auto;max-width:none;filter:brightness(0);opacity:.92}
+.bars{position:absolute;inset:0;background:linear-gradient(104deg,#0000 63%,var(--rust) 63% 73%,#0000 73% 76%,#d95f22 76%)}
+
+/* 영상 자리 */
+.trailer{padding:clamp(56px,8vw,110px) 0 0}
+.trailer .f{position:relative;aspect-ratio:16/9;background:#02101a;border:6px solid #0d3440;border-radius:18px;overflow:hidden}
+.trailer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.note{position:absolute;inset:0;display:grid;place-items:center;color:#8fb9b7;text-align:center;padding:20px}
+
+/* 손님 */
+.guests{padding:clamp(64px,9vw,130px) 0}
+h2{font-size:clamp(34px,5vw,64px)}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
+.g{position:relative;overflow:hidden;min-height:430px;border-radius:6px;background:var(--c);display:grid;grid-template-columns:44% 1fr}
+.g .who{position:absolute;left:-7%;top:28px;width:56%;height:auto;max-width:none}
+.g .t{grid-column:2;padding:30px 26px 170px 6px;position:relative;z-index:1}
+.g .q{font:400 clamp(21px,1.9vw,26px)/1.3 var(--display);margin:0;text-wrap:pretty}
+html:not([lang=en]):not([lang=ko]) .g .q{font-weight:700;font-size:20px;line-height:1.4}
+.g .it{position:absolute;right:18px;bottom:14px;height:158px;width:auto;max-width:46%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 0 1px #ffe9bd) drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+
+/* 닦기 */
+.fix{background:var(--deep);padding:clamp(64px,9vw,120px) 0}
+.fix .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.wipe{position:relative;touch-action:pan-y;--x:52%}
+.wipe img{width:100%}
+.wipe .d{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x));filter:brightness(1.25)}
+.wipe .k{filter:brightness(1.5) drop-shadow(0 0 1px #ffe9bd)}
+.wipe input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;cursor:ew-resize;border-radius:12px}
+.wipe input::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;background:var(--lamp);border:5px solid var(--cream);box-shadow:0 6px 18px #000a}
+.wipe input::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:var(--lamp);border:5px solid var(--cream)}
+.fix ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:16px}
+.fix li{padding-left:18px;border-left:4px solid var(--teal)}
+
+/* 끝 */
+.end{position:relative;text-align:center;padding:clamp(80px,11vw,150px) 20px clamp(60px,8vw,100px);background:linear-gradient(var(--deep),#04141dcc 40%,var(--night)),url(assets/shop.jpg) center 42%/cover}
+.end p.last{font:400 clamp(26px,3.6vw,44px)/1.3 var(--display);max-width:19em;margin:0 auto 34px;text-wrap:balance}
+html:not([lang=en]):not([lang=ko]) .end p.last{font-weight:700}
+.end .stores{justify-content:center}
+footer{padding:26px 20px calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:14px;color:#9fc0bd}
+footer a{color:var(--cream)}
+
+@media (max-width:860px){
+  .hero{--h:max(640px,min(100svh,900px));--u:calc(var(--h)/1500)}
+  .scene{left:50%;right:auto;transform:translateX(-50%);top:calc(var(--u)*-190);-webkit-mask:none;mask:none;width:max(100vw,calc(var(--u)*1024));height:max(177.7vw,calc(var(--u)*1820))}
+  .city{display:none}
+  .doc{left:50%;height:calc(var(--h)*.66);bottom:calc(var(--h)*-.09)}
+  .floor{z-index:1;height:30%}
+  .words{inset:max(76px,calc(var(--h)*.1)) 24px 28px;transform:none;width:auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .logo{width:min(320px,82vw)}
+  .lead{margin:14px 0 auto;font-size:16px;line-height:1.5;max-width:22em;text-shadow:0 1px 6px #02101a}
+  .stores{justify-content:center}
+  .shade{height:46%;top:auto;bottom:-9%;right:-24%;opacity:.16}
+  .bars{background:linear-gradient(104deg,#0000 76%,#d95f22 76%)}
+  .list{grid-template-columns:1fr}
+  .g{min-height:340px}.g .who{top:auto;bottom:-24px;width:62%;left:-12%}
+  .fix .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.off{animation:none}#rain{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="city"></div>
+  <div class="scene"><img class="bg" src="assets/shop.jpg" alt=""><img class="off o1" src="assets/neon_wrench_off.webp" alt=""><img class="off o2" src="assets/neon_tape_off.webp" alt=""></div>
+  <div class="floor"></div>
+  <img class="doc" src="assets/doc.webp" alt="" width="1024" height="1536">
+  <canvas id="rain"></canvas>
+  <div class="words">
+    <h1><img class="logo" id="logo" src="assets/logo_en.webp" alt="RetroDoc" width="1164" height="209"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="cta"></div>
+  </div>
+  <label class="lang"><select id="lang" aria-label="Language"></select></label>
+</header>
+<main>
+<section class="card">
+  <div class="bars"></div><img class="shade" src="assets/doc.webp" alt="">
+  <div class="wrap"><p class="year">2077</p><p class="place" data-t="place"></p><div class="say" data-p="say"></div></div>
+</section>
+<section class="trailer" id="trailer" hidden><div class="wrap"><div class="f"></div></div></section>
+<section class="guests"><div class="wrap"><h2 data-t="hstory"></h2><div class="list" id="list"></div></div></section>
+<section class="fix"><div class="wrap">
+  <div class="wipe" id="wipe"><img class="k" src="assets/clean.webp" alt=""><img class="d" src="assets/dirty.webp" alt=""><input id="wiper" type="range" min="0" max="100" value="52" aria-label="Wipe"></div>
+  <div><h2 data-t="hfix"></h2><ul data-l="fix"></ul></div>
+</div></section>
+<section class="end"><p class="last" data-t="last"></p><div class="cta"></div></section>
+</main>
+<footer>© <a href="https://humblelogicgames.com/">Humble Logic Games</a> · <a href="https://humblelogicgames.com/docs/privacypolicy">Privacy</a></footer>
+<script>
+// 출시되면 여기만 채운다. 비어 있으면 단추·영상은 화면에 나오지 않는다. (?slots=1 = 빈 자리 보기)
+var STORE = {play: '', ios: ''}, TRAILER = '';
+var T = @@DATA@@;
+var GUESTS = [['diane','cassette','#1d5a5c'],['ray','boombox','#8f3a1c'],['jessica','digipet','#4a2f55'],['frank','flipphone','#2c4a78']];
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, all = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var qs = new URLSearchParams(location.search), slots = qs.has('slots');
+  function pick(l) {
+    l = (l || '').toLowerCase();
+    if (/^zh/.test(l)) return /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans';
+    return T[l.slice(0, 2)] ? l.slice(0, 2) : '';
+  }
+  function el(t, c, s) { var e = document.createElement(t); if (c) e.className = c; if (s) e.textContent = s; return e; }
+  function img(src, c) { var i = el('img', c); i.src = src; i.alt = ''; i.loading = 'lazy'; return i; }
+  function cta(box, d) {
+    box.textContent = '';
+    if (!STORE.play && !STORE.ios) box.appendChild(el('span', 'soon', slots ? d.soon + '  →  Google Play · App Store' : d.soon));
+    else {
+      var s = el('div', 'stores');
+      [['play', 'https://play.google.com/store/apps/details?id=', 'googleplay.png', 'Google Play'], ['ios', 'https://apps.apple.com/app/id', 'appstore.svg', 'App Store']].forEach(function (x) {
+        if (!STORE[x[0]]) return; var a = el('a'), i = img('assets/' + x[2]); i.alt = x[3]; a.href = x[1] + STORE[x[0]]; a.appendChild(i); s.appendChild(a);
+      });
+      box.appendChild(s);
+    }
+  }
+  function show(l) {
+    var d = T[l]; document.documentElement.lang = l;
+    all('[data-t]').forEach(function (e) { e.textContent = d[e.dataset.t]; });
+    all('[data-p]').forEach(function (e) { e.textContent = ''; d[e.dataset.p].forEach(function (s) { e.appendChild(el('p', '', s)); }); });
+    all('[data-l]').forEach(function (e) { e.textContent = ''; d[e.dataset.l].forEach(function (s) { e.appendChild(el('li', '', s)); }); });
+    $('#logo').src = 'assets/logo_' + l + '.webp'; $('#logo').alt = d.name;
+    var box = $('#list'); box.textContent = '';
+    GUESTS.forEach(function (g, i) {
+      var a = el('article', 'g'), t = el('div', 't'); a.style.setProperty('--c', g[2]);
+      t.appendChild(el('p', 'q', d.guests[i])); a.appendChild(img('assets/' + g[0] + '.webp', 'who')); a.appendChild(t); a.appendChild(img('assets/' + g[1] + '.webp', 'it')); box.appendChild(a);
+    });
+    all('.cta').forEach(function (b) { cta(b, d); });
+    $('#lang').value = l;
+  }
+  Object.keys(T).forEach(function (l) { var o = el('option', '', T[l].lang); o.value = l; $('#lang').appendChild(o); });
+  $('#lang').onchange = function () { show(this.value); };
+  show(pick(qs.get('lang')) || pick(navigator.language) || 'en');
+  if (TRAILER || slots) {
+    $('#trailer').hidden = false;
+    if (TRAILER) { var f = el('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + TRAILER; f.title = 'Trailer'; f.allowFullscreen = true; f.loading = 'lazy'; $('#trailer .f').appendChild(f); }
+    else $('#trailer .f').appendChild(el('div', 'note', '트레일러 자리 (유튜브 영상 번호를 넣으면 켜짐)'));
+  }
+  $('#wiper').oninput = function () { $('#wipe').style.setProperty('--x', this.value + '%'); };
+  // 비: 첫 화면이 보일 때만 그린다
+  var c = $('#rain'), x = c.getContext('2d'), on = true, drops = [], W, H;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  function size() { W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; drops = []; for (var i = 0; i < W / 11; i++) drops.push([Math.random() * W, Math.random() * H, .5 + Math.random()]); }
+  function draw() {
+    if (!on) return;
+    x.clearRect(0, 0, W, H); x.lineWidth = 1;
+    drops.forEach(function (p) { x.strokeStyle = 'rgba(170,225,225,' + p[2] * .32 + ')'; x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(p[0] - 3 * p[2], p[1] + 20 * p[2]); x.stroke(); p[1] += 11 * p[2]; p[0] -= 1.6 * p[2]; if (p[1] > H) { p[1] = -20; p[0] = Math.random() * (W + 80); } });
+    requestAnimationFrame(draw);
+  }
+  size(); addEventListener('resize', size); draw();
+  new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v && !on) { on = true; draw(); } else if (!v) on = false; }).observe(c);
+})();
+</script>
+</body>
+</html>
