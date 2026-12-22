@@ -324,3 +324,28 @@ jigsawcanvas:
     - 48 to 1000 pieces, with optional piece rotation for an extra challenge
     - 8 table themes, from paper and oak to linen, felt and night
     - Saves automatically, in 10 languages
+
+tidymochi:
+  host: tidymochi
+  dns: false   # remove once the tidymochi CNAME is added in Squarespace
+  theme: {deep: "#7a4a2e", acc: "#ffd98a", pat: dots}   # icon colours: cardboard brown, sock yellow
+  genre: Puzzle · Sorting · Tidying
+  video: ""
+  # text = the confirmed Google Play listing (aso, d1450): marketing/aso/assets/roomsort_listing/play_final_1222.json
+  tagline: Sort hundreds of messy rooms into boxes with Mochi the cat.
+  about:
+    - Every room is a mess, and Mochi the cat is already sitting in the box, ready to help.
+    - Read the label on each box, pick matching items off the top of the pile, and watch the room clear. When a box is full it closes and the next one opens. Bit by bit, the floor comes back.
+    - You start in a bedroom. Later you'll tidy a burger diner, a pirate cabin, a mermaid grotto, a snow igloo, a space room and a Japanese home.
+  howto:
+    - Tap an item on top of the pile to send it to its box.
+    - No box for it yet? It waits in your tray until the right one opens.
+    - Don't let the tray fill up. Choosing what to move first is the puzzle.
+    - Pinch to zoom in on the small things.
+  features:
+    - Hundreds of different rooms
+    - No lives to run out of, no timer
+    - Every room can be solved with the boxes and tray you start with
+    - 3 free undos in every room
+    - Extra boxes, slots and undos are optional, for coins or a short video
+    - Free to play, with ads. One purchase removes the banner and the ads between levels

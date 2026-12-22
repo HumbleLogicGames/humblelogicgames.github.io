@@ -109,3 +109,9 @@
   apple_id: "6844937000"
   # Google Play + App Store live 2026-12-15 (iOS bundle com.humblelogicgames.ap.jigsaw). Amazon not out yet: add amazon_asin when live
   desc: Relaxing jigsaw puzzles with hundreds of hand-painted pictures and a new one every day.
+- slug: tidymochi
+  name: "Tidy Mochi: Room Sort Puzzle"
+  short: Tidy Mochi
+  package: com.humblelogicgames.go.tidymochi
+  # Google Play live 2026-12-22 (release). App Store and Amazon not out yet: add apple_id / amazon_asin when each is live
+  desc: Sort hundreds of messy rooms into boxes with Mochi the cat. No lives, no timer.
