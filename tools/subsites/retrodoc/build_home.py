@@ -14,6 +14,7 @@ CAP8 = json.loads((TXT / 'langs8.json').read_text())
 TEST = '--test' in sys.argv
 LANGS = {'en': 'English', 'ko': '한국어', 'ja': '日本語', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', 'es': 'Español', 'pt': 'Português', 'de': 'Deutsch', 'fr': 'Français', 'ru': 'Русский'}
 FIX = json.loads((TXT / 'fix_lines_1222.json').read_text())   # 2~4번째 줄 새 글(aso 12-22, 용우 확인 전)
+FIX_OK = False   # 용우가 새 세 줄을 확인하면 True. 그 전에는 시험 주소에만 나온다
 SOON = {'en': 'Coming soon', 'ko': '곧 출시', 'ja': '近日公開', 'zh-Hans': '即将推出', 'zh-Hant': '即將推出', 'es': 'Próximamente', 'pt': 'Em breve', 'de': 'Bald erhältlich', 'fr': 'Bientôt disponible', 'ru': 'Скоро'}
 GUESTS = ['Grandma left me this. The label says ‘Summer 1989.’', 'I used to put this on my shoulder and the whole block followed.',
           'I fed this little one every day in grade school. I found it in a drawer.', 'My first cell phone. It rode on my belt when I drove the bus.']
@@ -44,7 +45,7 @@ def texts(lang):
     cap = lambda t: t.capitalize() if t.isupper() else t
     caps = CAP8[lang]['cap'][6] if lang in CAP8 else None   # 독일어 명사 대문자가 살도록 aso 그림 제목을 씀
     return dict(lang=LANGS[lang], name=name, lead=lead, place=place[0].upper() + place[1:], say=[x.replace('\n', '' if lang[:2] in ('ja', 'zh') else ' ') for x in (b[1], b[2])],
-                last=b[3], hstory=''.join(caps) if caps and lang[:2] in ('ja', 'zh') else ' '.join(caps) if caps else cap(story[0]), hfix=cap(fix[0]), fix=[fix[1].lstrip('• ')] + FIX[lang], guests=g, soon=SOON[lang])
+                last=b[3], hstory=''.join(caps) if caps and lang[:2] in ('ja', 'zh') else ' '.join(caps) if caps else cap(story[0]), hfix=cap(fix[0]), fix=[fix[1].lstrip('• ')] + (FIX[lang] if TEST or FIX_OK else []), guests=g, soon=SOON[lang])
 
 
 def save(src, name, w=None, h=None, q=84):
@@ -68,7 +69,7 @@ for l in LANGS: save(CAST / ('retrodoc.webp' if l == 'en' else f'retrodoc_{l}.we
 for n in ('diane', 'ray', 'jessica', 'frank'): save(CAST / f'{n}.webp', f'{n}.webp', w=620)
 for n, f in (('cassette', 'cassette_clean'), ('boombox', 'boombox_clean'), ('digipet', 'digipet_on'), ('flipphone', 'flipphone_on')): save(DEV / f'{f}.png', f'{n}.webp', h=400)
 save(DEV / 'cassette_clean.png', 'clean.webp', w=1100); save(DEV / 'cassette_dirty.png', 'dirty.webp', w=1100)
-shutil.copy(HERE.parents[2] / 'assets/banner/promo/retrodoc.jpg', A / 'icon.jpg'); shutil.copy(HERE / 'home/assets/og.jpg', A / 'og.jpg')
+shutil.copy(HERE.parents[2] / 'assets/banner/promo/retrodoc.jpg', A / 'icon.jpg'); shutil.copy(HERE / 'src/og.jpg', A / 'og.jpg')
 for b in ('googleplay.png', 'appstore.svg'): shutil.copy(HERE.parent / 'badges' / b, A / b)
 use = ''.join(sorted(set(json.dumps([T['en'], T['ko']], ensure_ascii=False) + '0123456789→·' + ''.join(LANGS.values()))))
 subprocess.run(['uvx', '--with', 'brotli', '--from', 'fonttools', 'pyftsubset', str(RD / 'fonts_src/DoHyeon-Regular.ttf'), f'--text={use}', '--flavor=woff2', f'--output-file={A}/dohyeon.woff2'], check=True)

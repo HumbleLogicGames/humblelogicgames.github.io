@@ -5,7 +5,7 @@
 #     (repairpuzzle이 빌드할 때마다 돌림. 기본 폴더 ~/Projects/repairpuzzle-retrodoc/build/share_web)
 #   ./publish.sh models [폴더]  앱이 받는 모델 → /models/<sha256>.bin (repairpuzzle. 기본 폴더 ~/Projects/repairpuzzle-retrodoc/build/content_store)
 #     이름 = 내용 SHA-256 이라 한 번 올린 파일은 안 바뀐다. 옛 앱이 옛 파일을 계속 받으므로 지우지 않는다(무효화도 없음).
-#   ./publish.sh home          출시 전 홈페이지 → / (webgames) — 용우 확인 뒤에만
+#   ./publish.sh home          출시 전 홈페이지 → / (webgames) (build_home.py 로 만들어 올림. 이전 판은 ~/Projects/hlg-web-backup/retrodoc-home-20261219)
 #   ./publish.sh hometest      커밍순 새 페이지 시험 주소(build_home.py --test → 무작위 폴더, 검색 막음)
 # 캐시 무효화 경로는 라우터가 바꾼 뒤의 경로(/retrodoc/ask/*)여야 한다 — 겉 주소(/ask/*)로 하면 캐시가 안 지워진다(12-19 191 때 옛 m/ 이 나옴).
 # ask: index.html 에 공유 미리보기(ask_og.html)를 끼워 올리고, .gz 는 Content-Encoding 없이(페이지가 직접 품),
@@ -83,11 +83,11 @@ models)
   [ $n = 0 ] && echo "✅ 올림: $HOST/models/  (이번 폴더 ${N}개 모두 라이브와 같음, 목록 403, 옛 파일은 그대로 둠)" || exit 1
   ;;
 home)
-  D=s3://$B/retrodoc
-  aws s3 sync "$HERE/home" $D/ --delete --exclude '*' --include '*.html' --exclude 'ask/*' --exclude 'models/*' --cache-control no-cache --content-type "text/html; charset=utf-8" --region $RG
-  aws s3 sync "$HERE/home" $D/ --delete --exclude '*.html' --exclude '.*' --exclude 'ask/*' --exclude 'models/*' --cache-control "public, max-age=86400" --region $RG
+  D=s3://$B/retrodoc; python3 "$HERE/build_home.py"
+  aws s3 sync "$HERE/build" $D/ --delete --exclude '*' --include '*.html' --exclude 'ask/*' --exclude 'models/*' --cache-control no-cache --content-type "text/html; charset=utf-8" --region $RG
+  aws s3 sync "$HERE/build" $D/ --delete --exclude '*.html' --exclude '.*' --exclude 'ask/*' --exclude 'models/*' --cache-control "public, max-age=86400" --region $RG
   invalidate "/retrodoc/" "/retrodoc/index.html" "/retrodoc/assets/*"
-  get / | cmp -s - "$HERE/home/index.html" && echo "✅ 올림: $HOST/" || { echo "❌ 라이브 홈이 다름"; exit 1; }
+  get / | cmp -s - "$HERE/build/index.html" && echo "✅ 올림: $HOST/" || { echo "❌ 라이브 홈이 다름"; exit 1; }
   ;;
 hometest)
   F=d2ohvc6lscz9ic/$(cat "$HERE/hometest_folder.txt"); python3 "$HERE/build_home.py" --test
