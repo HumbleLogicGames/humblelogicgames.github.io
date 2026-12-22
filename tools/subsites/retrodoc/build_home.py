@@ -9,7 +9,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 HERE = Path(__file__).resolve().parent; OUT = HERE / 'build'; A = OUT / 'assets'
 P = Path.home() / 'Projects'; RD = P / 'repairpuzzle-retrodoc'; CAST = RD / 'game/cast'; DEV = RD / 'build/store_src/devices'
 TXT = P / 'marketing/aso/assets/retrodoc_listing'
-DOC = RD / 'build/art_handoff/doc_crossed/doc_crossed_full.png'   # 팔짱 낀 사장님(art, 12-22)
+DOC = RD / 'build/art_handoff/doc_crossed/doc_crossed_full_clean.png'   # 팔짱 낀 사장님(art, 12-22)
 CAP8 = json.loads((TXT / 'langs8.json').read_text())
 TEST = '--test' in sys.argv
 LANGS = {'en': 'English', 'ko': '한국어', 'ja': '日本語', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', 'es': 'Español', 'pt': 'Português', 'de': 'Deutsch', 'fr': 'Français', 'ru': 'Русский'}
