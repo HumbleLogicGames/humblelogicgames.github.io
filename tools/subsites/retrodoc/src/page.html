@@ -149,7 +149,7 @@ footer a{color:var(--cream)}
 <footer>© <a href="https://humblelogicgames.com/">Humble Logic Games</a> · <a href="https://humblelogicgames.com/docs/privacypolicy">Privacy</a></footer>
 <script>
 // 출시되면 여기만 채운다. 비어 있으면 단추·영상은 화면에 나오지 않는다. (?slots=1 = 빈 자리 보기)
-var STORE = {play: '', ios: ''}, TRAILER = '';
+var STORE = {play: '', ios: ''}, TRAILER = 'dR4hWyTChaY';
 var T = @@DATA@@;
 var GUESTS = [['diane','cassette','#1d5a5c'],['ray','boombox','#8f3a1c'],['jessica','digipet','#4a2f55'],['frank','flipphone','#2c4a78']];
 (function () {
@@ -192,7 +192,7 @@ var GUESTS = [['diane','cassette','#1d5a5c'],['ray','boombox','#8f3a1c'],['jessi
   show(pick(qs.get('lang')) || pick(navigator.language) || 'en');
   if (TRAILER || slots) {
     $('#trailer').hidden = false;
-    if (TRAILER) { var f = el('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + TRAILER; f.title = 'Trailer'; f.allowFullscreen = true; f.loading = 'lazy'; $('#trailer .f').appendChild(f); }
+    if (TRAILER) { var f = el('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + TRAILER + '?rel=0&playsinline=1&hl=' + document.documentElement.lang; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.title = 'Trailer'; f.allowFullscreen = true; f.loading = 'lazy'; $('#trailer .f').appendChild(f); }
     else $('#trailer .f').appendChild(el('div', 'note', '트레일러 자리 (유튜브 영상 번호를 넣으면 켜짐)'));
   }
   $('#wiper').oninput = function () { $('#wipe').style.setProperty('--x', this.value + '%'); };
