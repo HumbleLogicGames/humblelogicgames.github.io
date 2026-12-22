@@ -327,7 +327,6 @@ jigsawcanvas:
 
 tidymochi:
   host: tidymochi
-  dns: false   # remove once the tidymochi CNAME is added in Squarespace
   theme: {deep: "#7a4a2e", acc: "#ffd98a", pat: dots}   # icon colours: cardboard brown, sock yellow
   genre: Puzzle · Sorting · Tidying
   video: ""
