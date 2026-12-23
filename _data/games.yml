@@ -107,7 +107,8 @@
   short: Jigsaw Canvas
   package: com.humblelogicgames.go.jigsaw
   apple_id: "6844937000"
-  # Google Play + App Store live 2026-12-15 (iOS bundle com.humblelogicgames.ap.jigsaw). Amazon not out yet: add amazon_asin when live
+  amazon_asin: "B0HTKGHS3M"
+  # Google Play + App Store live 2026-12-15 (iOS bundle com.humblelogicgames.ap.jigsaw), Amazon live 2026-12-23 (com.humblelogicgames.am.jigsaw)
   desc: Relaxing jigsaw puzzles with hundreds of hand-painted pictures and a new one every day.
 - slug: tidymochi
   name: "Tidy Mochi: Room Sort Puzzle"
