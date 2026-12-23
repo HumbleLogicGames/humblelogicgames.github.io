@@ -73,7 +73,7 @@ for b in ('googleplay.png', 'appstore.svg'): shutil.copy(HERE.parent / 'badges' 
 use = ''.join(sorted(set(json.dumps([T['en'], T['ko']], ensure_ascii=False) + '0123456789→·' + ''.join(LANGS.values()))))
 subprocess.run(['uvx', '--with', 'brotli', '--from', 'fonttools', 'pyftsubset', str(RD / 'fonts_src/DoHyeon-Regular.ttf'), f'--text={use}', '--flavor=woff2', f'--output-file={A}/dohyeon.woff2'], check=True)
 
-U = 'https://retrodoc.humblelogicgames.com/'; e = html.escape; t, d = 'RetroDoc: Repair Game — Coming soon', T['en']['lead']
+U = 'https://retrodoc.humblelogicgames.com/'; e = html.escape; t, d = 'RetroDoc: Repair Game', T['en']['lead']
 head = '<meta name="robots" content="noindex,nofollow">' if TEST else f'''<link rel="canonical" href="{U}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Humble Logic Games">

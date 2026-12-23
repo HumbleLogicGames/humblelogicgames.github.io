@@ -148,8 +148,8 @@ footer a{color:var(--cream)}
 </main>
 <footer>© <a href="https://humblelogicgames.com/">Humble Logic Games</a> · <a href="https://humblelogicgames.com/docs/privacypolicy">Privacy</a></footer>
 <script>
-// 출시되면 여기만 채운다. 비어 있으면 단추·영상은 화면에 나오지 않는다. (?slots=1 = 빈 자리 보기)
-var STORE = {play: '', ios: ''}, TRAILER = 'dR4hWyTChaY';
+// Google Play 공개 2026-12-23. App Store는 공개되면 ios 에 6847862282. 비어 있으면 단추·영상은 화면에 나오지 않는다. (?slots=1 = 빈 자리 보기)
+var STORE = {play: 'humblelogic.retrodoc.repair.game.an', ios: ''}, TRAILER = 'dR4hWyTChaY';
 var T = @@DATA@@;
 var GUESTS = [['diane','cassette','#1d5a5c'],['ray','boombox','#8f3a1c'],['jessica','digipet','#4a2f55'],['frank','flipphone','#2c4a78']];
 (function () {
@@ -168,7 +168,7 @@ var GUESTS = [['diane','cassette','#1d5a5c'],['ray','boombox','#8f3a1c'],['jessi
     else {
       var s = el('div', 'stores');
       [['play', 'https://play.google.com/store/apps/details?id=', 'googleplay.png', 'Google Play'], ['ios', 'https://apps.apple.com/app/id', 'appstore.svg', 'App Store']].forEach(function (x) {
-        if (!STORE[x[0]]) return; var a = el('a'), i = img('assets/' + x[2]); i.alt = x[3]; a.href = x[1] + STORE[x[0]]; a.appendChild(i); s.appendChild(a);
+        if (!STORE[x[0]]) return; var a = el('a'), i = img('assets/' + x[2]); i.alt = x[3]; a.href = x[1] + STORE[x[0]] + (x[0] === 'play' ? '&referrer=utm_source%3Dretrodoc_site' : ''); a.appendChild(i); s.appendChild(a);
       });
       box.appendChild(s);
     }
