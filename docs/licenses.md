@@ -15,6 +15,7 @@ Our games use Godot Engine, available under the MIT license ([godotengine.org/li
 
 - Do Hyeon (modified) — Copyright 2018 The Do Hyeon Project Authors
 - Fira Code — Copyright 2014-2021 The Fira Code Project Authors (https://github.com/tonsky/FiraCode)
+- Font Awesome Free (modified) — Icons: Font Awesome Free 6 by @fontawesome (https://fontawesome.com), Copyright (c) Fonticons, Inc.; ring and sparkle shapes by HumbleLogicGames
 - Galmuri11, Galmuri14, Galmuri9 — Copyright (c) 2019-2025 Lee Minseo (quiple@quiple.dev)
 - Gothic A1 (modified) — (C) Copyright HanYang I&amp;C Co.,Ltd. All rights reserved.
 - Jersey 15 — Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
@@ -37,6 +38,7 @@ Our games use Godot Engine, available under the MIT license ([godotengine.org/li
 - Playfair Display — Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display".
 - Rounded Mplus 1c — Copyright 2016 The Rounded M+ Project Authors.
 - Source Sans Pro — Copyright 2010, 2012 Adobe Systems Incorporated. All Rights Reserved.
+- Titan One (modified) — Copyright (c) 2011 Rodrigo Fuenzalida (hello@rfuenzalida.com), with Reserved Font Name "Titan One"
 
 ### Apache License, Version 2.0 (text below)
 
