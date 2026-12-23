@@ -196,3 +196,7 @@ We commit to provide information to our users before using their information for
 ### Contact Us
 If you have any questions or concerns about this Privacy Policy, including to exercise any of your rights, there are several ways to contact us:
  email to humblelogicgames@gmail.com;
+
+---
+
+[Third-party licenses](/docs/licenses)

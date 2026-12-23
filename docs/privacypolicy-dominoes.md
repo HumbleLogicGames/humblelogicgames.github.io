@@ -21,3 +21,7 @@ This page was last updated on Nov 11, 2026.
 **What the button does not delete.** Game logs and feedback already received are not removed individually and expire after 90 days. Report records are retained as described above. Analytics data already sent is not removed individually and expires as described above, but after you delete your data, your device gets a new install ID, so new analytics data is no longer linked to your earlier data. Data collected by Google AdMob and Google Analytics is handled under Google's own policies; you can limit advertising use through your device's privacy settings and the in-app consent form where it is shown.
 
 **Contact.** humblelogicgames@gmail.com
+
+---
+
+[Third-party licenses](/docs/licenses)

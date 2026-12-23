@@ -33,7 +33,9 @@ a:hover { text-decoration-color: var(--accent); }
 img { max-width: 100%; }
 
 .top, .page, .foot { max-width: 880px; margin: 0 auto; }
-.prose { max-width: 680px; }
+.prose { max-width: 680px; overflow-wrap: break-word; }
+.prose pre { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0 20px; }
 
 .top { padding: 28px 0 0; display: flex; justify-content: space-between; align-items: center; }
 .social { display: flex; gap: 4px; margin: -10px -12px -10px 0; }
