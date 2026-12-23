@@ -13,20 +13,19 @@ Our games use Godot Engine, available under the MIT license ([godotengine.org/li
 
 ### SIL Open Font License, Version 1.1
 
-- Do Hyeon (modified) — Copyright 2018 The Do Hyeon Project Authors
 - Fira Code — Copyright 2014-2021 The Fira Code Project Authors (https://github.com/tonsky/FiraCode)
-- Font Awesome Free (modified) — Icons: Font Awesome Free 6 by @fontawesome (https://fontawesome.com), Copyright (c) Fonticons, Inc.; ring and sparkle shapes by HumbleLogicGames
 - Galmuri11, Galmuri14, Galmuri9 — Copyright (c) 2019-2025 Lee Minseo (quiple@quiple.dev)
-- Gothic A1 (modified) — (C) Copyright HanYang I&amp;C Co.,Ltd. All rights reserved.
+- HLG Display (derived from Titan One) — Copyright (c) 2011 Rodrigo Fuenzalida (hello@rfuenzalida.com), with Reserved Font Name "Titan One"
+- HLG Icons (derived from Font Awesome Free) — Icons: Font Awesome Free 6 by @fontawesome (https://fontawesome.com), Copyright (c) Fonticons, Inc.; ring and sparkle shapes by HumbleLogicGames
 - Jersey 15 — Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
+- Jigsaw Title (derived from Lora), Lora — Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
 - Jua — Copyright 2018 The BM JUA Project Authors
 - Lato — Copyright (c) 2010-2011 by tyPoland Lukasz Dziedzic with Reserved Font Name "Lato". Licensed under the SIL Open Font License, Version 1.1.
 - Lobster — Copyright 2010 The Lobster Project Authors (https://github.com/impallari/The-Lobster-Font), with Reserved Font Name "Lobster".
-- Lora, Lora (modified) — Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
 - Noto Sans — Copyright 2012 Google Inc. All Rights Reserved.
 - Noto Sans Arabic — Copyright 2015-2020 Google LLC. All Rights Reserved.
 - Noto Sans Bengali, Noto Sans Symbols2, Noto Sans Tamil — Copyright 2017 Google Inc. All Rights Reserved.
-- Noto Sans CJK JP, Noto Sans CJK KR, Source Han Sans (modified) — Copyright © 2014, 2015 Adobe Systems Incorporated (http://www.adobe.com/).
+- Noto Sans CJK JP, Noto Sans CJK KR, RetroDoc UI KR (derived from Source Han Sans) — Copyright © 2014, 2015 Adobe Systems Incorporated (http://www.adobe.com/).
 - Noto Sans Devanagari — Copyright 2015 Google Inc. All Rights Reserved.
 - Noto Sans Hebrew — Copyright 2019 Google Inc. All Rights Reserved.
 - Noto Sans Malayalam — Copyright 2018 Google Inc. All Rights Reserved.
@@ -36,9 +35,10 @@ Our games use Godot Engine, available under the MIT license ([godotengine.org/li
 - Noto Serif SemiCondensed — Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 - Nunito — Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 - Playfair Display — Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display".
+- RetroDoc UI KR Body (derived from Gothic A1) — (C) Copyright HanYang I&amp;C Co.,Ltd. All rights reserved.
+- RetroDoc UI KR Title (derived from Do Hyeon) — Copyright 2018 The Do Hyeon Project Authors
 - Rounded Mplus 1c — Copyright 2016 The Rounded M+ Project Authors.
 - Source Sans Pro — Copyright 2010, 2012 Adobe Systems Incorporated. All Rights Reserved.
-- Titan One (modified) — Copyright (c) 2011 Rodrigo Fuenzalida (hello@rfuenzalida.com), with Reserved Font Name "Titan One"
 
 ### Apache License, Version 2.0 (text below)
 
