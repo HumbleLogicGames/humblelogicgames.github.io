@@ -35,7 +35,11 @@ img { max-width: 100%; }
 .top, .page, .foot { max-width: 880px; margin: 0 auto; }
 .prose { max-width: 680px; }
 
-.top { padding: 28px 0 0; }
+.top { padding: 28px 0 0; display: flex; justify-content: space-between; align-items: center; }
+.social { display: flex; gap: 4px; margin: -10px -12px -10px 0; }
+.social a { width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); }
+.social a:hover { color: var(--fg); }
+.social svg { width: 20px; height: 20px; }
 .mark { font-weight: 600; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
 
@@ -71,6 +75,9 @@ img { max-width: 100%; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--fg); }
+.foot .socs { display: inline-flex; flex-wrap: wrap; gap: 8px 20px; }
+.foot .soc { display: inline-flex; align-items: center; gap: 6px; }
+.foot .soc svg { width: 15px; height: 15px; }
 .foot p { margin: 12px 0 0; }
 
 @media (max-width: 520px) {
