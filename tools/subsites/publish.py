@@ -58,7 +58,8 @@ def run(cmd, capture=False):
 # Paths in the bucket that other sessions own: never uploaded or deleted by --delete here.
 #   og/  share-preview images (spider: og/toss_spider.png, fixed in the Toss bundle, d497) - 11-29 a publish deleted it
 #   game/  playable web build of the game (tools/subsites/publish_game.sh, 12-18 YouTube Playables application)
-KEEP = ["og/*", "game/*"]
+#   app/  data the apps read, not pages (roomsort: tidymochi/app/events.json event list, 12-25)
+KEEP = ["og/*", "game/*", "app/*"]
 
 
 def upload(src, dest):
