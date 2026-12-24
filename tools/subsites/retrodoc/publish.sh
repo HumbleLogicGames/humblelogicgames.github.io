@@ -64,6 +64,7 @@ PY
     || echo "⚠ releaselog 기록 실패 — 직접: releaselog add --game $RL_GAME --on web --version $RL_VERSION --status live --why \"…\""
   ;;
 models)
+  # models/ 에는 repairpuzzle 의 events.json(이벤트 목록, tools/event_up.sh 가 올림)도 있다. .bin 만 다루고 --delete 를 쓰지 말 것.
   D=s3://$B/retrodoc/models; S=${2:-$HOME/Projects/repairpuzzle-retrodoc/build/content_store}; S=${S%/}
   [ -d "$S" ] || { echo "❌ $S 폴더 없음"; exit 1; }
   bad=$(find "$S" -mindepth 1 | sed "s|^$S/||" | grep -vE '^[0-9a-f]{64}\.bin$' | head -5 || true)
