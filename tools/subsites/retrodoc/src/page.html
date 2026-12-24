@@ -21,7 +21,7 @@ img{display:block;max-width:100%;height:auto}
 [hidden]{display:none!important}
 h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
 html:not([lang=en]):not([lang=ko]){--display:"Noto Sans CJK JP","Noto Sans","Segoe UI",system-ui,sans-serif}
-html:not([lang=en]):not([lang=ko]) :is(h2,h3,.soon,.place,.say p:first-child){font-weight:800}
+html:not([lang=en]):not([lang=ko]) :is(h2,h3,.soon,.who,.place,.say p:first-child){font-weight:800}
 html:lang(ko),html:lang(ja),html:lang(zh){word-break:keep-all}
 html:lang(ja),html:lang(zh){word-break:normal}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
@@ -52,11 +52,12 @@ h1{margin:0}
 .lang select{font:16px var(--body);color:var(--cream);background:#04141dcc;border:1px solid #f7e8c455;border-radius:8px;padding:8px 10px;min-height:44px}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
-/* 제목 카드: 2077 */
+/* 제목 카드: 큰 2077 + 두 줄(2077년에서 온 수리공 / 지금, 도시 뒷골목) */
 .card{position:relative;overflow:hidden;background:var(--lamp);color:#1b0d06}
 .card .wrap{position:relative;z-index:1;padding:clamp(56px,8vw,110px) 0 clamp(60px,8vw,120px)}
 .year{font:400 clamp(120px,27vw,350px)/.8 RD,"Arial Black",sans-serif;margin:0 0 0 -.04em;letter-spacing:-.03em}
-.place{font:400 clamp(22px,3vw,36px)/1.2 var(--display);margin:22px 0 46px}
+.who{font:400 clamp(26px,3.4vw,42px)/1.2 var(--display);margin:24px 0 8px}
+.place{font:400 clamp(20px,2.4vw,30px)/1.25 var(--display);margin:0 0 46px;opacity:.8}
 .say{max-width:30em;font-size:clamp(18px,1.8vw,22px)}
 .say p{margin:0 0 1.1em}.say p:first-child{font:400 clamp(28px,3.6vw,46px)/1.25 var(--display)}
 .shade{position:absolute;right:max(-12%,-160px);top:6%;height:122%;width:auto;max-width:none;filter:brightness(0);opacity:.92}
@@ -136,7 +137,7 @@ footer a{color:var(--cream)}
 <main>
 <section class="card">
   <div class="bars"></div><img class="shade" src="assets/doc.webp" alt="">
-  <div class="wrap"><p class="year">2077</p><p class="place" data-t="place"></p><div class="say" data-p="say"></div></div>
+  <div class="wrap"><p class="year">2077</p><p class="who" data-t="who"></p><p class="place" data-t="place"></p><div class="say" data-p="say"></div></div>
 </section>
 <section class="trailer" id="trailer" hidden><div class="wrap"><div class="f"></div></div></section>
 <section class="guests"><div class="wrap"><h2 data-t="hstory"></h2><div class="list" id="list"></div></div></section>

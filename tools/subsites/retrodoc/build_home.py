@@ -14,6 +14,12 @@ CAP8 = json.loads((TXT / 'langs8.json').read_text())
 TEST = '--test' in sys.argv
 LANGS = {'en': 'English', 'ko': '한국어', 'ja': '日本語', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', 'es': 'Español', 'pt': 'Português', 'de': 'Deutsch', 'fr': 'Français', 'ru': 'Русский'}
 SOON = {'en': 'Coming soon', 'ko': '곧 출시', 'ja': '近日公開', 'zh-Hans': '即将推出', 'zh-Hant': '即將推出', 'es': 'Próximamente', 'pt': 'Em breve', 'de': 'Bald erhältlich', 'fr': 'Bientôt disponible', 'ru': 'Скоро'}
+# 제목 카드 두 줄(용우 12-25 "시대는 지금, 할아버지는 미래": 가게·손님은 지금, 닥만 2077년에서 옴). 스토어 긴 설명 첫 줄과 따로 둔다.
+CARD = {'en': ('A repairman from 2077', 'Today, in a downtown back alley'), 'ko': ('2077년에서 온 수리공', '지금, 도시 뒷골목'),
+        'ja': ('2077年から来た修理屋', 'いま、街の裏路地'), 'zh-Hans': ('来自2077年的修理师傅', '现在，城市后巷'), 'zh-Hant': ('來自2077年的修理師傅', '現在，城市後巷'),
+        'es': ('Un reparador llegado de 2077', 'Hoy, en un callejón del centro'), 'pt': ('Um reparador vindo de 2077', 'Hoje, em um beco do centro'),
+        'de': ('Ein Reparateur aus dem Jahr 2077', 'Heute, in einer Seitengasse der Innenstadt'), 'fr': ('Un réparateur venu de 2077', 'Aujourd’hui, dans une ruelle du centre-ville'),
+        'ru': ('Мастер из 2077 года', 'Наши дни, переулок в центре города')}
 GUESTS = ['Grandma left me this. The label says ‘Summer 1989.’', 'I used to put this on my shoulder and the whole block followed.',
           'I fed this little one every day in grade school. I found it in a drawer.', 'My first cell phone. It rode on my belt when I drove the bus.']
 
@@ -36,14 +42,14 @@ def texts(lang):
     s = (TXT / f'{lang}.txt').read_text()
     name = re.search(r'\[이름[^\]]*\]\n(.+)', s)[1]; lead = re.search(r'짧은 설명\]\n(.+)', s)[1]
     b = re.search(r'긴 설명[^\]]*\]\n(.*?)(?=\n\[|\Z)', s, re.S)[1].strip().split('\n\n')
-    place = re.split(r'[,，、]\s*', b[0], maxsplit=1)[1]
+    who, place = CARD[lang]
     # '열고, 닦고, 고치고'는 첫 줄만 둔다(용우 d1472 '그냥 둬')
     fix = b[6].split('\n'); story = b[7].split('\n')
     g = GUESTS if lang == 'en' else [(korean() if lang == 'ko' else po(lang))[x] for x in GUESTS]
     if lang == 'fr': g = [x.replace("'", '’') for x in g]
     cap = lambda t: t.capitalize() if t.isupper() else t
     caps = CAP8[lang]['cap'][6] if lang in CAP8 else None   # 독일어 명사 대문자가 살도록 aso 그림 제목을 씀
-    return dict(lang=LANGS[lang], name=name, lead=lead, place=place[0].upper() + place[1:], say=[x.replace('\n', '' if lang[:2] in ('ja', 'zh') else ' ') for x in (b[1], b[2])],
+    return dict(lang=LANGS[lang], name=name, lead=lead, who=who, place=place, say=[x.replace('\n', '' if lang[:2] in ('ja', 'zh') else ' ') for x in (b[1], b[2])],
                 last=b[3], hstory=''.join(caps) if caps and lang[:2] in ('ja', 'zh') else ' '.join(caps) if caps else cap(story[0]), hfix=cap(fix[0]), fix=[fix[1].lstrip('• ')], guests=g, soon=SOON[lang])
 
 
