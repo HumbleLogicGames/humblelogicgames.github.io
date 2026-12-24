@@ -123,5 +123,6 @@
   package: humblelogic.retrodoc.repair.game.an
   # own page (tools/subsites/retrodoc), not built by build.py: site = link from the home grid
   site: https://retrodoc.humblelogicgames.com/
-  # Google Play live 2026-12-23 (release, d1520). App Store in review: add apple_id "6849454300" when live
+  # Google Play live 2026-12-23 (release, d1520), App Store live 2026-12-25 (release; not 6847862282 = old app)
+  apple_id: "6849454300"
   desc: Take apart, clean and repair old gadgets in a small shop at the end of a neon alley.
