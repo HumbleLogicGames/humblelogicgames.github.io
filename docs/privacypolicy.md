@@ -144,7 +144,7 @@ How long we retain your information depends on why we collected it and how we us
 
 
 #### Verification process
-If you request to know about, correct, or delete your personal information, you will be required to open the relevant game to send us a second message using the in-app messaging system to allow us to verify your user ID and use that ID to retrieve any requested information. Without this step we will not be able to verify and provide information related to your account.
+If you request to know about, correct, or delete your personal information, please email us at humblelogicgames@gmail.com with the name of the game, the store you downloaded it from, and your device model. If you made a purchase, please include your order number. If the game has in-app messaging, you may also contact us there so that we can verify your user ID. We may ask for more details if we cannot verify your request.
 
 
 #### Data Portability
